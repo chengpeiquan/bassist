@@ -5,6 +5,7 @@ edition = "2024"
 publish = false
 
 [dependencies]
+autocorrect = "2.14.2"
 jsonc-parser = "0.34.2"
 natord = "1.0.9"
 

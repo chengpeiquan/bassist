@@ -1,4 +1,5 @@
 mod json;
+mod markdown;
 
 use std::{env, fs, path::Path, process::ExitCode};
 
@@ -6,7 +7,8 @@ fn run(path: &Path, fix: bool) -> Result<bool, String> {
     let jsonc = match path.extension().and_then(|ext| ext.to_str()) {
         Some("jsonc") => true,
         Some("json") => false,
-        _ => return Err("expected a .json or .jsonc file".into()),
+        Some("md" | "markdown") => return markdown::run(path, fix),
+        _ => return Err("expected a .json, .jsonc, .md or .markdown file".into()),
     };
     let text = fs::read_to_string(path).map_err(|error| error.to_string())?;
     if path.file_name().is_some_and(|name| name == "package.json") {
@@ -40,7 +42,7 @@ fn main() -> ExitCode {
         }
     }
     if files.is_empty() {
-        eprintln!("Usage: basslint [--fix] FILE.json[c] ...");
+        eprintln!("Usage: basslint [--fix] FILE ... (JSON, JSONC or Markdown)");
         return ExitCode::from(2);
     }
     let mut success = true;
