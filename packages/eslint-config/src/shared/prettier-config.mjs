@@ -43,7 +43,7 @@ export default {
   // Add spaces between brackets in object literals
   bracketSpacing: true,
   // Put the > of JSX elements at the end of the last line
-  jsxBracketSameLine: false,
+  bracketSameLine: false,
   // Always include parentheses around arrow function parameters
   arrowParens: 'always',
   // Format the entire file content

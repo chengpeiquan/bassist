@@ -27,7 +27,7 @@ export interface LoadResOptions {
 export function loadRes({ type, id, resource }: LoadResOptions) {
   return new Promise((resolve, reject) => {
     if (!isBrowser || document.querySelector(`#${id}`)) {
-      reject()
+      reject(new Error('Resource loading is only available in a browser'))
       return
     }
 
@@ -113,7 +113,7 @@ export function loadRes({ type, id, resource }: LoadResOptions) {
 export function jsonp<T>(url: string, callback?: string) {
   return new Promise<T>((resolve, reject) => {
     if (!isBrowser) {
-      reject()
+      reject(new Error('JSONP is only available in a browser'))
       return
     }
 
@@ -153,7 +153,7 @@ export function jsonp<T>(url: string, callback?: string) {
  *
  * @category Network
  */
-export function concurrentLoadImages(images: string[]) {
+export function concurrentLoadImages(images: readonly string[]) {
   const promises = []
 
   for (const path of images) {
@@ -175,7 +175,7 @@ export function concurrentLoadImages(images: string[]) {
  *
  * @category Network
  */
-export async function serialLoadImages(images: string[]) {
+export async function serialLoadImages(images: readonly string[]) {
   for (const path of images) {
     await concurrentLoadImages([path])
   }
@@ -211,7 +211,7 @@ export async function serialLoadImages(images: string[]) {
  *   pictures, you can choose serial mode.
  */
 export async function preloadImages(
-  images: string[],
+  images: readonly string[],
   mode: 'concurrent' | 'serial' = 'concurrent',
 ) {
   switch (mode) {

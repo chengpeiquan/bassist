@@ -37,6 +37,8 @@ export const getBundleExtension = ({
     case 'es': {
       return { js: '.mjs', dts: '.d.mts' }
     }
+    case 'iife':
+    case 'umd':
     default: {
       return { js: '.js' }
     }
