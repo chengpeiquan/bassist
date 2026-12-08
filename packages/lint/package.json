@@ -1,9 +1,22 @@
 {
   "name": "@bassist/lint",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.0",
+  "description": "One command for linting and formatting JavaScript, TypeScript, JSON, JSONC, and Markdown.",
+  "keywords": ["basslint", "oxlint", "oxfmt", "jsonc", "markdown"],
+  "homepage": "https://github.com/chengpeiquan/bassist/tree/main/packages/lint",
+  "license": "MIT",
+  "author": "chengpeiquan <chengpeiquan@chengpeiquan.com>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/chengpeiquan/bassist",
+    "directory": "packages/lint"
+  },
   "type": "module",
-  "files": ["bin", "native", "presets"],
+  "files": [
+    "bin",
+    "native",
+    "presets"
+  ],
   "engines": {
     "node": "^20.19.0 || >=22.12.0"
   },
@@ -27,6 +40,7 @@
     "basslint": "./bin/basslint.mjs"
   },
   "scripts": {
+    "build": "pnpm run build:native",
     "build:native": "cargo build --locked --release --manifest-path ../../crates/basslint/Cargo.toml && node scripts/stage-native.mjs",
     "test:native": "cargo test --locked --manifest-path ../../crates/basslint/Cargo.toml",
     "test:cli": "pnpm run build:native && node --test test/cli.test.mjs"

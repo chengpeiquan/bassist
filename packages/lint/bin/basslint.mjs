@@ -174,7 +174,7 @@ async function main() {
     const binary = fileURLToPath(new URL(`../native/${name}`, import.meta.url))
     if (!existsSync(binary))
       throw new Error(
-        'Build the native CLI: pnpm --filter @bassist/lint build:native',
+        `No basslint checker for ${process.platform}-${process.arch}. The installed package includes the checker from its build platform. In this repository, run pnpm --filter @bassist/lint build.`,
       )
     status = Math.max(
       status,

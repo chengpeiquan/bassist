@@ -1,6 +1,12 @@
 {
   "$schema": "https://turbo.build/schema.json",
   "tasks": {
+    "@bassist/lint#build": {
+      "cache": false,
+      "outputs": [
+        "native/**"
+      ]
+    },
     "build": {
       "dependsOn": [
         "^build"
@@ -30,7 +36,8 @@
         "^lint"
       ],
       "outputLogs": "full"
-    },
+    }
+    ,
     "verify:eslint-v10": {
       "dependsOn": [
         "^build"
