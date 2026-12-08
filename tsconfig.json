@@ -23,5 +23,5 @@
     "packages/**/.build"
   ],
   "extends": "./packages/tsconfig/base.json",
-  "include": ["packages/**/*", "scripts/**/*"]
+  "include": ["oxfmt.config.ts", "oxlint.config.ts", "packages/**/*", "scripts/**/*"]
 }

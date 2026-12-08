@@ -8,8 +8,14 @@
     "node": "^20.19.0 || >=22.12.0"
   },
   "exports": {
-    "./oxlint": "./presets/oxlint.json",
-    "./oxfmt": "./presets/oxfmt.json"
+    "./oxlint": {
+      "types": "./presets/oxlint.d.ts",
+      "default": "./presets/oxlint.json"
+    },
+    "./oxfmt": {
+      "types": "./presets/oxfmt.d.ts",
+      "default": "./presets/oxfmt.json"
+    }
   },
   "dependencies": {
     "globby": "16.2.4",

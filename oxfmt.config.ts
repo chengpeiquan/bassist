@@ -3,6 +3,5 @@ import { defineConfig } from 'oxfmt'
 
 export default defineConfig({
   ...preset,
-  trailingComma: 'all',
   ignorePatterns: ['**/*.md', '**/dist/**', '**/lib/**', '**/types/**'],
 })
