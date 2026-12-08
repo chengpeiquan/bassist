@@ -1,15 +1,11 @@
 import vuePlugin from 'eslint-plugin-vue'
 import _vueParser from 'vue-eslint-parser'
 import { GLOB_EXCLUDE, GLOB_VUE } from '../globs'
-import { getConfigName } from '../shared/utils'
-import {
-  type FlatESLintConfig,
-  type FlatESLintParser,
-  type FlatESLintRules,
-} from '../types'
+import { getConfigName, toParser, toRules } from '../shared/utils'
+import { type FlatESLintConfig } from '../types'
 import { tsParser, tsPlugin, typescript } from './typescript'
 
-const vueParser = _vueParser as unknown as FlatESLintParser
+const vueParser = toParser(_vueParser)
 
 export { vueParser, vuePlugin }
 
@@ -75,34 +71,39 @@ const vueCustomRules = {
   'vue/prefer-template': 'error',
   'vue/require-prop-types': 'off',
   'vue/require-default-prop': 'off',
-} as unknown as FlatESLintRules
+}
+const vueCustomRuleSet = toRules(vueCustomRules)
 
 const getVueConfigRules = (...configNames: string[]) => {
   for (const configName of configNames) {
-    const config =
-      vuePlugin.configs[configName as keyof typeof vuePlugin.configs]
+    if (!isVueConfigName(configName)) continue
+    const config = vuePlugin.configs[configName]
 
     if (config && 'rules' in config && config.rules) {
-      return config.rules as unknown as FlatESLintRules
+      return toRules(config.rules)
     }
   }
 
-  return {} as FlatESLintRules
+  return toRules({})
 }
+
+const isVueConfigName = (
+  name: string,
+): name is keyof typeof vuePlugin.configs => name in vuePlugin.configs
 
 const vue3Rules = {
   ...getVueConfigRules('base'),
   ...getVueConfigRules('vue3-essential', 'essential'),
   ...getVueConfigRules('vue3-strongly-recommended', 'strongly-recommended'),
   ...getVueConfigRules('vue3-recommended', 'recommended'),
-} as unknown as FlatESLintRules
+}
 
 const vue2Rules = {
   ...getVueConfigRules('base'),
   ...getVueConfigRules('vue2-essential', 'essential'),
   ...getVueConfigRules('vue2-strongly-recommended', 'strongly-recommended'),
   ...getVueConfigRules('vue2-recommended', 'recommended'),
-} as unknown as FlatESLintRules
+}
 
 const getVueConfig = (vueVersion: 'vue2' | 'vue3') => {
   const vueVersionRules = vueVersion === 'vue2' ? vue2Rules : vue3Rules
@@ -140,7 +141,7 @@ const getVueConfig = (vueVersion: 'vue2' | 'vue3') => {
       },
       rules: {
         ...vueVersionRules,
-        ...vueCustomRules,
+        ...vueCustomRuleSet,
       },
       ignores: [...GLOB_EXCLUDE],
     },

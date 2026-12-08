@@ -17,7 +17,7 @@
 
 [English](https://github.com/chengpeiquan/bassist/blob/main/packages/eslint-config/README.md) | 简体中文
 
-一款现代化的扁平 ESLint 配置，适用于 [ESLint](https://eslint.org/) v9 和 v10 ，由 [@chengpeiquan](https://github.com/chengpeiquan) 精心打造。
+一款现代化的扁平 ESLint 配置，适用于 [ESLint](https://eslint.org/) v9 和 v10，由 [@chengpeiquan](https://github.com/chengpeiquan) 精心打造。
 
 ## ⚡ 使用方法
 
@@ -206,7 +206,7 @@ interface DefineFlatConfigOptions {
   cwd?: string
 
   /**
-   * 如果 `prettierEnabled` 设为 `false`，则所有与 Prettier 相关的规则和配置都将被忽略， 即使提供了
+   * 如果 `prettierEnabled` 设为 `false`，则所有与 Prettier 相关的规则和配置都将被忽略，即使提供了
    * `prettierRules` 也不会生效。
    *
    * @default true
@@ -252,7 +252,7 @@ API 类型声明：
 
 ```ts
 /**
- * 一个灵活的工具函数，用于生成 ESLint 配置命名工具。 它可以快速拼接配置名称，确保命名空间一致，并便于组织和管理复杂的规则集。
+ * 一个灵活的工具函数，用于生成 ESLint 配置命名工具。它可以快速拼接配置名称，确保命名空间一致，并便于组织和管理复杂的规则集。
  *
  * @param prefix - 表示配置名称前缀的字符串。
  * @returns 一个函数，该函数会将提供的名称片段与指定的前缀拼接在一起。

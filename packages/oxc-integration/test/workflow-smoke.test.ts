@@ -21,6 +21,9 @@ const sleep = (ms: number) => {
   Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms)
 }
 
+const isErrnoException = (error: unknown): error is NodeJS.ErrnoException =>
+  typeof error === 'object' && error !== null && 'code' in error
+
 const withEslintDistLock = <T>(fn: () => T): T => {
   mkdirSync(lockRoot, { recursive: true })
 
@@ -29,7 +32,7 @@ const withEslintDistLock = <T>(fn: () => T): T => {
       mkdirSync(eslintDistLockDir)
       break
     } catch (error) {
-      if ((error as NodeJS.ErrnoException).code !== 'EEXIST') {
+      if (!isErrnoException(error) || error.code !== 'EEXIST') {
         throw error
       }
 

@@ -47,7 +47,7 @@ export const getBundleBanner = (
 
   const fields = Array.isArray(inputFields)
     ? inputFields
-    : (bundleBannerFields as unknown as string[])
+    : [...bundleBannerFields]
 
   const baseBanners = ['/**']
 

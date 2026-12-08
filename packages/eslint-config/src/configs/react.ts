@@ -3,12 +3,8 @@ import reactHooksConfig from 'eslint-plugin-react-hooks'
 import reactRefresh from 'eslint-plugin-react-refresh'
 import globals from 'globals'
 import { GLOB_EXCLUDE, GLOB_JS, GLOB_JSX, GLOB_TS, GLOB_TSX } from '../globs'
-import { getConfigName } from '../shared/utils'
-import {
-  type FlatESLintConfig,
-  type FlatESLintPlugin,
-  type FlatESLintRules,
-} from '../types'
+import { getConfigName, toPlugin, toRules } from '../shared/utils'
+import { type FlatESLintConfig } from '../types'
 import { tsParser, tsPlugin, typescript } from './typescript'
 
 export { reactPlugin }
@@ -16,7 +12,8 @@ export { reactPlugin }
 const reactCustomRules = {
   'react/jsx-uses-react': 'error',
   'react/jsx-uses-vars': 'error',
-} as unknown as FlatESLintRules
+}
+const reactRules = toRules(reactCustomRules)
 
 export const react: FlatESLintConfig[] = [
   {
@@ -29,8 +26,8 @@ export const react: FlatESLintConfig[] = [
     files: [GLOB_JS, GLOB_JSX, GLOB_TS, GLOB_TSX],
     plugins: {
       react: reactPlugin,
-      'react-hooks': reactHooksConfig as unknown as FlatESLintPlugin,
-      'react-refresh': reactRefresh as unknown as FlatESLintPlugin,
+      'react-hooks': toPlugin(reactHooksConfig),
+      'react-refresh': toPlugin(reactRefresh),
       '@typescript-eslint': tsPlugin,
     },
     languageOptions: {
@@ -50,7 +47,7 @@ export const react: FlatESLintConfig[] = [
       ...typescript[0].rules,
       ...reactPlugin.configs.recommended.rules,
       ...reactHooksConfig.configs.recommended.rules,
-      ...reactCustomRules,
+      ...reactRules,
     },
     ignores: [...GLOB_EXCLUDE],
   },

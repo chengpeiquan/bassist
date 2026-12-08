@@ -9,8 +9,8 @@ async function run() {
     `--no-git-checks`,
     `--access public`,
     `--registry https://registry.npmjs.org/`,
-    `${tag ? `--tag ${tag}` : ''}`,
-    `${otp ? `--otp=${otp}` : ''}`,
+    tag ? `--tag ${tag}` : '',
+    otp ? `--otp=${otp}` : '',
   ].filter(Boolean)
 
   const commands = [`pnpm run build:lib ${name}`, publishArgs.join(' ')]

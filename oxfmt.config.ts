@@ -1,8 +1,8 @@
-import { getOxfmtConfig } from '@bassist/oxc-integration'
+import preset from '@bassist/lint/oxfmt' with { type: 'json' }
 import { defineConfig } from 'oxfmt'
 
-export default defineConfig(
-  getOxfmtConfig({
-    ignorePatterns: ['**/*.md'],
-  }),
-)
+export default defineConfig({
+  ...preset,
+  trailingComma: 'all',
+  ignorePatterns: ['**/*.md', '**/dist/**', '**/lib/**', '**/types/**'],
+})

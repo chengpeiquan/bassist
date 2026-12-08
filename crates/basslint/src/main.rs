@@ -1,7 +1,26 @@
 mod json;
 mod markdown;
+mod report;
 
 use std::{env, fs, path::Path, process::ExitCode};
+
+pub(crate) fn display_path(path: &Path) -> String {
+    let Ok(cwd) = env::current_dir() else {
+        return path.display().to_string();
+    };
+    let (Ok(cwd), Ok(file)) = (fs::canonicalize(&cwd), fs::canonicalize(path)) else {
+        return path.display().to_string();
+    };
+    file.strip_prefix(cwd)
+        .ok()
+        .filter(|relative| !relative.as_os_str().is_empty())
+        .map(|relative| relative.display().to_string())
+        .unwrap_or_else(|| path.display().to_string())
+}
+
+pub(crate) fn location(path: &Path, line: usize, column: usize) -> String {
+    format!("{}:{line}:{column}", display_path(path))
+}
 
 fn run(path: &Path, fix: bool) -> Result<bool, String> {
     let jsonc = match path.extension().and_then(|ext| ext.to_str()) {
@@ -26,9 +45,48 @@ fn run(path: &Path, fix: bool) -> Result<bool, String> {
         let prefix = &text[..*offset];
         let line = prefix.bytes().filter(|byte| *byte == b'\n').count() + 1;
         let column = prefix.rsplit('\n').next().unwrap_or("").chars().count() + 1;
-        eprintln!("{}:{line}:{column}: {message}", path.display());
+        report::emit(
+            path,
+            &text,
+            line,
+            column,
+            report::Diagnostic {
+                rule: "json",
+                message,
+                compact: message,
+                help: None,
+                span: json_span(&text[*offset..]),
+                warning: false,
+            },
+        );
     }
     Ok(check.problems.is_empty())
+}
+
+fn json_span(text: &str) -> usize {
+    let mut chars = text.chars();
+    if chars.next() != Some('"') {
+        return text
+            .chars()
+            .take_while(|char| !char.is_whitespace())
+            .count()
+            .max(1);
+    }
+    let mut count = 1;
+    let mut escaped = false;
+    for char in chars {
+        count += 1;
+        if escaped {
+            escaped = false;
+            continue;
+        }
+        if char == '\\' {
+            escaped = true;
+        } else if char == '"' {
+            return count;
+        }
+    }
+    count.max(1)
 }
 
 fn main() -> ExitCode {

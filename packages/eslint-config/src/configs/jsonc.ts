@@ -1,12 +1,8 @@
 import jsoncPlugin from 'eslint-plugin-jsonc'
 import * as jsoncParser from 'jsonc-eslint-parser'
 import { GLOB_JSON, GLOB_JSON5, GLOB_JSONC } from '../globs'
-import { getConfigName } from '../shared/utils'
-import {
-  type FlatESLintConfig,
-  type FlatESLintParser,
-  type FlatESLintPlugin,
-} from '../types'
+import { getConfigName, toParser, toPlugin } from '../shared/utils'
+import { type FlatESLintConfig } from '../types'
 
 const jsonFiles = [GLOB_JSON, GLOB_JSON5, GLOB_JSONC]
 const jsonPackageIgnore = ['**/package.json']
@@ -28,10 +24,10 @@ export const jsonc: FlatESLintConfig[] = [
     files: jsonFiles,
     ignores: jsonPackageIgnore,
     languageOptions: {
-      parser: jsoncParser as FlatESLintParser,
+      parser: toParser(jsoncParser),
     },
     plugins: {
-      jsonc: jsoncPlugin as unknown as FlatESLintPlugin,
+      jsonc: toPlugin(jsoncPlugin),
     },
     rules: {
       // Compatible option syntax sorts keys recursively for all JSON objects.

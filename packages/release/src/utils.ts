@@ -17,7 +17,7 @@ interface RepoInfo {
 
 export function getRepo(repository?: Repository): RepoInfo | undefined {
   if (!repository || !isObject(repository)) return undefined
-  const { url = '', directory = '' } = repository
+  const { url, directory } = repository
   if (!url) return undefined
 
   if (url.startsWith('http')) {

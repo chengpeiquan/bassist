@@ -16,20 +16,20 @@
     "pkg:publish": "node ./scripts/publish.ts",
     "pkg:changelog": "node ./scripts/changelog.ts",
     "test": "vitest",
-    "lint": "pnpm run lint:oxlint && pnpm run lint:eslint",
+    "lint": "pnpm run lint:setup && basslint",
+    "lint:fix": "pnpm run lint:setup && basslint --fix",
+    "lint:setup": "pnpm --filter @bassist/lint run build:native",
     "lint:oxlint": "oxlint .",
-    "lint:eslint": "pnpm exec eslint .",
-    "lint:inspector": "pnpm dlx @eslint/config-inspector",
     "verify:eslint-v10": "node ./packages/eslint-config/scripts/verify-eslint-v10.ts",
     "format": "oxfmt .",
-    "format:changelog": "pnpm exec prettier --write \"packages/*/CHANGELOG.md\"",
-    "format:prettier": "pnpm exec prettier --write packages",
+    "format:changelog": "oxfmt --config packages/lint/presets/oxfmt.json --write \"packages/*/CHANGELOG.md\"",
     "up": "pnpm dlx taze minor -r -f -w -i"
   },
   "dependencies": {
     "nprogress": "^0.2.0"
   },
   "devDependencies": {
+    "@bassist/lint": "workspace:*",
     "@bassist/oxc-integration": "workspace:*",
     "@commitlint/cli": "^19.8.1",
     "@commitlint/config-conventional": "^19.8.1",
@@ -76,14 +76,7 @@
     "vue-eslint-parser": "^10.4.0"
   },
   "lint-staged": {
-    "*.{js,jsx,ts,tsx}": [
-      "oxfmt --write",
-      "oxlint --fix",
-      "pnpm exec eslint --fix"
-    ],
-    "*.md": [
-      "prettier --write"
-    ]
+    "*.{js,cjs,mjs,jsx,ts,cts,mts,tsx,json,jsonc,md,markdown}": "basslint --fix"
   },
-  "packageManager": "pnpm@10.13.1"
+  "packageManager": "pnpm@12.26.0"
 }

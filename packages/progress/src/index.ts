@@ -11,7 +11,14 @@ loadRes({
   console.log(e)
 })
 
-const progress = nprogress as Progress
+const isProgress = (value: typeof nprogress): value is Progress =>
+  typeof value.start === 'function'
+
+if (!isProgress(nprogress)) {
+  throw new Error('Expected NProgress instance')
+}
+
+const progress = nprogress
 
 progress.setColor = function (color: string) {
   if (!isBrowser) return
@@ -38,4 +45,4 @@ progress.setColor = function (color: string) {
   })
 }
 
-export default progress as Progress
+export default progress

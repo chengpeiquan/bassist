@@ -17,14 +17,32 @@ pub fn run(path: &Path, fix: bool) -> Result<bool, String> {
         return Err(result.error);
     }
     for change in &result.lines {
-        eprintln!(
-            "{}:{}:{}: autocorrect: {:?} -> {:?}",
-            path.display(),
+        let compact = format!("autocorrect: {:?} -> {:?}", change.old, change.new);
+        let old_line = clip(change.old.lines().next().unwrap_or(""), 28);
+        let new_line = clip(change.new.lines().next().unwrap_or(""), 72);
+        let message = format!("{old_line:?} -> {:?}", clip(&new_line, 28));
+        crate::report::emit(
+            path,
+            &text,
             change.line,
             change.col,
-            change.old,
-            change.new
+            crate::report::Diagnostic {
+                rule: "autocorrect",
+                message: &message,
+                compact: &compact,
+                help: (new_line.chars().count() > 28).then_some(new_line.as_str()),
+                span: change.old.lines().next().unwrap_or("").chars().count(),
+                warning: true,
+            },
         );
     }
     Ok(result.lines.is_empty())
+}
+
+fn clip(text: &str, max: usize) -> String {
+    let mut clipped: String = text.chars().take(max).collect();
+    if text.chars().count() > max {
+        clipped.push('…');
+    }
+    clipped
 }

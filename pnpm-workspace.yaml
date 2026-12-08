@@ -1,2 +1,13 @@
 packages:
   - packages/*
+
+shamefullyHoist: true
+autoInstallPeers: true
+allowBuilds:
+  esbuild: true
+  unrs-resolver: true
+minimumReleaseAgeExclude:
+  - '@oxfmt/*'
+  - '@oxlint/*'
+  - oxfmt@0.82.0
+  - oxlint@1.97.0

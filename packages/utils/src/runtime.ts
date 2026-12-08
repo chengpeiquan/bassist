@@ -14,11 +14,19 @@ export type RuntimeEnv = 'dev' | 'development' | 'test' | 'prod' | 'production'
 export function getRuntimeEnv() {
   try {
     // eslint-disable-next-line n/prefer-global/process
-    return process.env.NODE_ENV as RuntimeEnv
+    const env = process.env.NODE_ENV
+    return isRuntimeEnv(env) ? env : undefined
   } catch {
     return undefined
   }
 }
+
+const isRuntimeEnv = (value: string | undefined): value is RuntimeEnv =>
+  value === 'dev' ||
+  value === 'development' ||
+  value === 'test' ||
+  value === 'prod' ||
+  value === 'production'
 
 /**
  * Current runtime environment

@@ -1,6 +1,6 @@
 import importPlugin from 'eslint-plugin-import-x'
-import { getConfigName } from '../shared/utils'
-import { type FlatESLintPlugin, type FlatESLintConfig } from '../types'
+import { getConfigName, toPlugin } from '../shared/utils'
+import { type FlatESLintConfig } from '../types'
 
 export { importPlugin }
 
@@ -8,7 +8,7 @@ export const imports: FlatESLintConfig[] = [
   {
     name: getConfigName('imports'),
     plugins: {
-      import: importPlugin as unknown as FlatESLintPlugin,
+      import: toPlugin(importPlugin),
     },
     rules: {
       'import/first': 'error',

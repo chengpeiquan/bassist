@@ -21,7 +21,12 @@ type OxlintFlatConfigMap = Record<
   FlatESLintConfig | FlatESLintConfig[]
 >
 
-const oxlintFlatConfigs = pluginOxlint.configs as unknown as OxlintFlatConfigMap
+const isOxlintConfigMap = (value: object): value is OxlintFlatConfigMap =>
+  !Array.isArray(value)
+
+const oxlintFlatConfigs = isOxlintConfigMap(pluginOxlint.configs)
+  ? pluginOxlint.configs
+  : {}
 const testFiles = ['**/*.{test,spec}.{js,jsx,ts,tsx}']
 
 const getDedupeConfigs = (keys: Array<`flat/${string}`>): FlatESLintConfig[] =>

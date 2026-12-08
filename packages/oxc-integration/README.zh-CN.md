@@ -46,7 +46,7 @@ npm i -D oxlint oxfmt @bassist/oxc-integration
 - VS Code / Cursor：安装官方 `oxc.oxc-vscode` 扩展
 - 其他编辑器：参考 Oxc 官方的编辑器接入文档
 
-官方文档： https://oxc.rs/docs/guide/usage/linter/editors.html
+官方文档：https://oxc.rs/docs/guide/usage/linter/editors.html
 
 Oxc 的编辑器扩展会通过项目本地的 `oxlint --lsp` 工作，因此也请确保项目的
 `devDependencies` 里已经安装了 `oxlint`。

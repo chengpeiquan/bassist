@@ -8,6 +8,8 @@ publish = false
 autocorrect = "2.14.2"
 jsonc-parser = "0.34.2"
 natord = "1.0.9"
+supports-color = "3"
+unicode-width = "0.2.0"
 
 [dev-dependencies]
 tempfile = "3"

@@ -11,6 +11,10 @@ export type WritableElement = HTMLInputElement | HTMLTextAreaElement
  */
 export type CopyableElement = HTMLElement | WritableElement
 
+const isWritableElement = (
+  element: CopyableElement,
+): element is WritableElement => 'value' in element
+
 /**
  * Extensions based on the Clipboard API and with fallback mechanism
  *
@@ -38,7 +42,7 @@ export class ClipboardInstance {
    */
   async copy(el: CopyableElement) {
     if (!this.isSupported) return false
-    const clipText = el.innerText || (el as WritableElement).value
+    const clipText = el.innerText || (isWritableElement(el) ? el.value : '')
     const isOk = await this.write(clipText)
     return isOk
   }
@@ -65,7 +69,7 @@ export class ClipboardInstance {
   async read() {
     if (!this.isSupported) return ''
     try {
-      return await navigator!.clipboard.readText()
+      return await navigator.clipboard.readText()
     } catch {
       return fallbackReadText()
     }
@@ -77,7 +81,7 @@ export class ClipboardInstance {
   async write(text: string) {
     if (!this.isSupported) return false
     try {
-      await navigator!.clipboard.writeText(text)
+      await navigator.clipboard.writeText(text)
       return true
     } catch {
       return fallbackWriteText(text)

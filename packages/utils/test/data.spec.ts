@@ -15,6 +15,13 @@ class Foo {
   bar() {}
 }
 
+const boundMethod = new Foo().bar.bind(new Foo())
+
+const createPlainFunction = () => {
+  // oxlint-disable-next-line no-implied-eval
+  return new Function()
+}
+
 const obj = {
   then() {},
 }
@@ -55,11 +62,11 @@ describe('isAsyncFunction', () => {
     expect(isAsyncFunction(async () => {})).toBeTruthy()
   })
   it('Invalid data', () => {
-    expect(isAsyncFunction(new Function())).toBeFalsy()
+    expect(isAsyncFunction(createPlainFunction())).toBeFalsy()
     expect(isAsyncFunction(() => {})).toBeFalsy()
     expect(isAsyncFunction(() => {})).toBeFalsy()
     expect(isAsyncFunction(Foo)).toBeFalsy()
-    expect(isAsyncFunction(new Foo().bar)).toBeFalsy()
+    expect(isAsyncFunction(boundMethod)).toBeFalsy()
   })
 })
 
@@ -80,13 +87,13 @@ describe('isEven', () => {
 
 describe('isFunction', () => {
   it('Valid data', () => {
-    expect(isFunction(new Function())).toBeTruthy()
+    expect(isFunction(createPlainFunction())).toBeTruthy()
     expect(isFunction(() => {})).toBeTruthy()
     expect(isFunction(() => {})).toBeTruthy()
     expect(isFunction(async () => {})).toBeTruthy()
     expect(isFunction(async () => {})).toBeTruthy()
     expect(isFunction(Foo)).toBeTruthy()
-    expect(isFunction(new Foo().bar)).toBeTruthy()
+    expect(isFunction(boundMethod)).toBeTruthy()
   })
   it('Invalid data', () => {
     expect(isFunction(1)).toBeFalsy()

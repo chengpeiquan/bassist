@@ -37,8 +37,38 @@ export type DataType =
  * @category Data
  */
 export function getDataType(target: any) {
-  return Object.prototype.toString.call(target).slice(8, -1) as DataType
+  const type = Object.prototype.toString.call(target).slice(8, -1)
+  return isDataType(type) ? type : 'Object'
 }
+
+const dataTypes = [
+  'Array',
+  'ArrayBuffer',
+  'AsyncFunction',
+  'BigInt',
+  'Blob',
+  'Boolean',
+  'Date',
+  'Error',
+  'File',
+  'Function',
+  'Map',
+  'Math',
+  'Null',
+  'Number',
+  'Object',
+  'Promise',
+  'Set',
+  'String',
+  'Symbol',
+  'RegExp',
+  'Undefined',
+  'WeakMap',
+  'WeakSet',
+] as const satisfies readonly DataType[]
+
+const isDataType = (value: string): value is DataType =>
+  dataTypes.some((type) => type === value)
 
 /**
  * Wrapper for `Array.isArray`, determine whether the data is Array
@@ -394,4 +424,6 @@ export type PromisifyNoOperationFunction = (...args: any) => Promise<void>
  * @category Data
  */
 export const pnoop: PromisifyNoOperationFunction = (..._args) =>
-  new Promise<void>((r) => r())
+  new Promise<void>((r) => {
+    r()
+  })

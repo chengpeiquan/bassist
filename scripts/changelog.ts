@@ -20,7 +20,7 @@ async function run() {
   const commands = [
     `cd ${pkgPath}`,
     changelogArgs.join(' '),
-    `pnpm exec prettier --write CHANGELOG.md`,
+    `pnpm exec oxfmt --config ../lint/presets/oxfmt.json --write CHANGELOG.md`,
   ]
   const cmd = commands.join(' && ')
   execSync(cmd, { stdio: 'inherit' })

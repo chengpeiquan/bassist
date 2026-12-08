@@ -51,7 +51,7 @@ npm install -D @bassist/build-config tsdown
 
 ### 用法
 
-统一由 `@bassist/build-config/tsdown` 提供所有 API 。
+统一由 `@bassist/build-config/tsdown` 提供所有 API。
 
 通常情况下进需要直接使用 `createBaseConfig` 返回的配置，可视情况传入自定义选项：
 
