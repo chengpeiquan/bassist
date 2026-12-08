@@ -1,4 +1,16 @@
 {
+  "[javascript]": {
+    "editor.defaultFormatter": "oxc.oxc-vscode"
+  },
+  "[javascriptreact]": {
+    "editor.defaultFormatter": "oxc.oxc-vscode"
+  },
+  "[typescript]": {
+    "editor.defaultFormatter": "oxc.oxc-vscode"
+  },
+  "[typescriptreact]": {
+    "editor.defaultFormatter": "oxc.oxc-vscode"
+  },
   "cSpell.words": [
     "Agentic",
     "antfu",
@@ -46,5 +58,7 @@
     "package.json": "package-lock.json, pnpm*, .yarnrc*, yarn*, .oxlint*, oxlint*, .oxfmt*, oxfmt*, .editorconfig, postcss.config.js, tailwind.config.ts, tailwind.whitelist.js, turbo.json, commitlint.config.js",
     "tsconfig.json": "tsconfig.*.json, env.d.ts",
     "vite.config.*": "jsconfig*, vitest.config.*, cypress.config.*, playwright.config.*"
-  }
+  },
+  "oxc.path.oxfmt": "packages/lint/node_modules/.bin/oxfmt",
+  "oxc.path.oxlint": "packages/lint/node_modules/.bin/oxlint"
 }
