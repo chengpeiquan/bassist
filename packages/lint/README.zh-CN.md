@@ -7,11 +7,26 @@
 
 [English](./README.md) | 简体中文
 
-`basslint` 用一条命令检查和格式化 JavaScript、TypeScript、JSON、JSONC 和 Markdown。它面向希望采用纯 Oxc 工作流、不想混用 ESLint 的项目，将 [Oxlint](https://oxc.rs/docs/guide/usage/linter)、[Oxfmt](https://oxc.rs/docs/guide/usage/formatter) 与内置 Rust 检查器整合在一起，补齐 Oxc 目前尚未覆盖的 JSON/JSONC 和 Markdown 检查能力。在项目根目录运行即可报告问题，加上 `--fix` 可自动修复安全范围内的改动。
+`basslint` 用 Oxlint 和 Oxfmt 检查 JavaScript 与 TypeScript 代码，按自然顺序整理 JSON 和 JSONC 的键，并用 AutoCorrect 检查 Markdown 文案排版。运行 `basslint` 检查问题，加上 `--fix` 自动修复。
+
+处理中文博客或 README 时，`basslint --fix` 会补上中英文、中文与数字之间的空格（俗称「盘古之白」），并修正中文语境里的标点：
+
+| 修复前 | 修复后 |
+| --- | --- |
+| `这个项目用Rust写了3个工具,其中一个叫basslint。` | `这个项目用 Rust 写了 3 个工具，其中一个叫 basslint。` |
+
+## 如何选择工具
+
+| 项目需求 | 建议工具 |
+| --- | --- |
+| TypeScript 项目同时维护中文文档和翻译文件 | **Basslint** 一条命令即可完成类型感知检查、中文排版校对，并将嵌套翻译键按自然顺序排列（`item2` 排在 `item10` 前面）。 |
+| 检查代码质量，统一 JS/TS、CSS、JSON 和 Markdown 的源码格式 | **Biome** 覆盖这些格式，也支持整理 Markdown 列表和代码块。[语言支持](https://biomejs.dev/internals/language-support/) |
+| 主要维护 JS/TS 代码，需要自定义 Oxc 规则与格式配置 | 直接使用 **Oxlint 和 Oxfmt**。[Oxlint](https://oxc.rs/docs/guide/usage/linter) · [Oxfmt](https://oxc.rs/docs/guide/usage/formatter) |
+| 已有代码格式化工具，仅需补充文档的中日韩文字间距与标点检查 | 单独接入 **AutoCorrect**，Basslint 的 Markdown 排版同样基于该引擎。[AutoCorrect](https://github.com/huacnlee/autocorrect) |
 
 ## 安装
 
-需要 Node.js `^20.19.0 || >=22.12.0`。
+需要 Node.js `^20.19.0 || >=22.12.0`。已内置 Oxlint、Oxfmt、`oxlint-tsgolint` 及原生 Rust 二进制（含 AutoCorrect），无需额外安装依赖。
 
 ```sh
 npm install -D @bassist/lint
@@ -46,7 +61,7 @@ basslint [--fix] [--type-aware | --no-type-aware] [file or directory ...]
 
 | 选项 | 说明 |
 | --- | --- |
-| `--fix` | 就地修复文件（依次执行 Oxlint `--fix`、Oxfmt `--write` 及内置 JSON/Markdown 修复）。 |
+| `--fix` | 自动修复文件（依次执行 Oxlint `--fix`、Oxfmt `--write` 及内置 JSON/Markdown 修复）。 |
 | `--type-aware` | 本次强制开启 Oxlint 类型感知检查，优先于项目配置。 |
 | `--no-type-aware` | 本次关闭 Oxlint 类型感知检查，优先于项目配置。 |
 | `-h`、`--help` | 显示命令行用法。 |
@@ -58,16 +73,16 @@ basslint [--fix] [--type-aware | --no-type-aware] [file or directory ...]
 | 文件 | 检查与修复 |
 | --- | --- |
 | `.js`、`.jsx`、`.ts`、`.tsx`、`.mjs`、`.mts`、`.cjs`、`.cts` | 先用 [Oxlint](https://oxc.rs/docs/guide/usage/linter) 检查代码，再用 [Oxfmt](https://oxc.rs/docs/guide/usage/formatter) 检查格式。`--fix` 按相同顺序执行。 |
-| `.json`、`.jsonc` | Rust 检查器检测重复键，并对每层对象的键做自然排序（例如 `item2` 排在 `item10` 前面）。保留数组顺序，跳过 `package.json`。 |
-| `.md`、`.markdown` | [AutoCorrect](https://github.com/huacnlee/autocorrect) 检查中日韩文字与拉丁字母、数字之间的间距等排版问题。其 Markdown 模式也可能修改 JavaScript 代码围栏中的字符串。 |
+| `.json`、`.jsonc` | 内置 Rust 检查器会检测重复键，并递归对每层对象的键做自然排序（例如 `item2` 排在 `item10` 前面）；数组顺序保持不变，`package.json` 会被跳过。 |
+| `.md`、`.markdown` | [AutoCorrect](https://github.com/huacnlee/autocorrect) 检查中日韩文字与拉丁字母、数字之间的间距等排版问题。在 Markdown 模式下，JavaScript 代码块中的字符串也可能被修改。 |
 
-JSONC 排序时，键前独占一行的 `//` 行注释会随键一起移动。遇到重复键或无法确定注释归属时，`--fix` 会保留文件原文，供手动处理。
+JSONC 排序时，键上方独占一行的 `//` 注释会随对应键一起移动。如果存在重复键或注释归属不明确，`--fix` 会保持文件不变，需手动处理。
 
 ## 忽略文件
 
 `basslint` 默认遵循 `.gitignore`，并跳过 `.git`、`node_modules`、`dist`、`target`、`coverage`、`.turbo` 和 `package-lock.json`。
 
-对于已纳入 Git 管理的生成文件（如多语言产物或测试夹具），可以在项目根目录添加 `.basslintignore`：
+对于已纳入 Git 管理但无需检查的文件（如自动生成的多语言文件或测试数据），可在项目根目录添加 `.basslintignore`：
 
 ```gitignore
 public/generated/**/*.json
@@ -77,18 +92,18 @@ public/generated/**/*.json
 
 项目根目录存在 `tsconfig.json`，且本次检查包含 TypeScript 文件时，`basslint` 会通过内置的 `oxlint-tsgolint` 自动开启类型感知检查。例如，启用 `typescript/no-floating-promises` 后，Oxlint 可以报告未处理的 Promise。只检查 Markdown 或 JSON 时会跳过 Oxlint。
 
-如需在项目中长期关闭，在 Oxlint 配置中设置 `options.typeAware: false`。命令行参数 `--type-aware` 和 `--no-type-aware` 优先于项目配置，仅对本次运行生效。需要完整的 TypeScript 编译诊断时，请单独运行 `tsc --noEmit`。
+如需在项目中长期关闭，在 Oxlint 配置中设置 `options.typeAware: false`。命令行参数 `--type-aware` 和 `--no-type-aware` 优先于项目配置，仅对本次运行生效。需要完整的 TypeScript 编译诊断时，单独运行 `tsc --noEmit` 即可。
 
 ## 配置与预设
 
-没有项目配置时，`basslint` 使用包内预设：
+未检测到项目配置时，`basslint` 默认使用内置预设：
 
 - **Oxlint（`@bassist/lint/oxlint`）**：启用 `typescript` 和 `oxc` 插件及 `browser` 环境，将 `correctness` 和 `suspicious` 设为 `error`、`pedantic` 设为 `warn`、`style` 设为 `off`，并放宽了 `typescript/no-explicit-any`、`max-lines` 等少量偏严规则。
 - **Oxfmt（`@bassist/lint/oxfmt`）**：`printWidth: 80`、`semi: false`、`singleQuote: true`、`trailingComma: "all"`。
 
 如果项目根目录已有 Oxlint 配置（`.oxlintrc.json(c)` 或 `oxlint.config.{ts,mts,cts,js,mjs,cjs}`）或 Oxfmt 配置（`.oxfmtrc.json(c)` 或 `oxfmt.config.{ts,mts,cts,js,mjs,cjs}`），对应工具会自动使用项目配置。
 
-要保留共享默认规则并补充项目规则，可以直接导入 JSON 预设：
+如需在默认规则基础上补充项目规则，可在 `oxlint.config.mjs` 中导入内置预设：
 
 ```js
 // oxlint.config.mjs
@@ -102,7 +117,7 @@ export default {
 }
 ```
 
-扩展格式化预设时，在 `oxfmt.config.mjs` 中展开预设对象并覆盖所需选项：
+如需扩展格式化预设，可在 `oxfmt.config.mjs` 中展开预设对象并覆盖对应选项：
 
 ```js
 // oxfmt.config.mjs

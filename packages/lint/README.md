@@ -7,11 +7,26 @@
 
 English | [简体中文](./README.zh-CN.md)
 
-`basslint` checks and formats JavaScript, TypeScript, JSON, JSONC, and Markdown with one command. Built for projects adopting a pure Oxc workflow without mixing in ESLint, it pairs [Oxlint](https://oxc.rs/docs/guide/usage/linter) and [Oxfmt](https://oxc.rs/docs/guide/usage/formatter) with a bundled Rust checker to cover gaps Oxc does not handle yet, including JSON/JSONC and Markdown. Run it from the project root to report problems, or pass `--fix` to apply safe fixes.
+`basslint` checks JavaScript and TypeScript with Oxlint and Oxfmt, sorts JSON and JSONC keys in natural order, and checks Markdown typography with AutoCorrect. Run `basslint` to review findings or `basslint --fix` to apply fixes.
+
+In Chinese blog posts or READMEs, `basslint --fix` adds spaces around English words and numbers and fixes punctuation:
+
+| Before | After |
+| --- | --- |
+| `这个项目用Rust写了3个工具,其中一个叫basslint。` | `这个项目用 Rust 写了 3 个工具，其中一个叫 basslint。` |
+
+## Choosing a Tool
+
+| Use Case | Recommended Tool |
+| --- | --- |
+| TypeScript project with Chinese documentation and translation files | **Basslint** runs type-aware linting, checks CJK typography, and sorts nested translation keys (`item2` before `item10`) in one command. |
+| Code quality and consistent formatting across JS/TS, CSS, JSON, and Markdown | **Biome** covers these formats, including Markdown lists and code fences. [Language support](https://biomejs.dev/internals/language-support/) |
+| JS/TS project maintaining custom Oxlint and Oxfmt configs | Use **Oxlint and Oxfmt** directly. [Oxlint](https://oxc.rs/docs/guide/usage/linter) · [Oxfmt](https://oxc.rs/docs/guide/usage/formatter) |
+| Documentation project with an existing code formatter needing CJK spacing and punctuation checks | Use **AutoCorrect** directly; Basslint uses the same engine for Markdown. [AutoCorrect](https://github.com/huacnlee/autocorrect) |
 
 ## Install
 
-Requires Node.js `^20.19.0 || >=22.12.0`.
+Requires Node.js `^20.19.0 || >=22.12.0`. Oxlint, Oxfmt, `oxlint-tsgolint`, and the native Rust binary (with AutoCorrect built in) are all bundled, so no extra dependencies are needed.
 
 ```sh
 npm install -D @bassist/lint
@@ -57,11 +72,11 @@ Exit codes: `0` when all checks pass, `1` when lint or format issues are reporte
 
 | Files | Checks and Fixes |
 | --- | --- |
-| `.js`, `.jsx`, `.ts`, `.tsx`, `.mjs`, `.mts`, `.cjs`, `.cts` | [Oxlint](https://oxc.rs/docs/guide/usage/linter) checks code, then [Oxfmt](https://oxc.rs/docs/guide/usage/formatter) checks formatting. `--fix` runs them in the same order. |
-| `.json`, `.jsonc` | The Rust checker reports duplicate keys and sorts object keys recursively in natural order (`item2` before `item10`). Arrays keep their order; `package.json` is skipped. |
-| `.md`, `.markdown` | [AutoCorrect](https://github.com/huacnlee/autocorrect) checks CJK typography, including spacing around Latin words and numbers. Its Markdown mode can also edit strings inside JavaScript code fences. |
+| `.js`, `.jsx`, `.ts`, `.tsx`, `.mjs`, `.mts`, `.cjs`, `.cts` | [Oxlint](https://oxc.rs/docs/guide/usage/linter) checks code, then [Oxfmt](https://oxc.rs/docs/guide/usage/formatter) checks formatting. `--fix` applies fixes in the same order. |
+| `.json`, `.jsonc` | The built-in Rust checker reports duplicate keys and sorts object keys recursively in natural order (`item2` before `item10`). Array order is preserved, and `package.json` is skipped. |
+| `.md`, `.markdown` | [AutoCorrect](https://github.com/huacnlee/autocorrect) checks CJK typography, including spacing around Latin words and numbers. In Markdown mode, AutoCorrect may also edit strings inside JavaScript code fences. |
 
-When sorting JSONC, standalone leading `//` line comments move with their key. Duplicate keys or ambiguous comment placement require a manual edit; `--fix` leaves that file unchanged.
+When sorting JSONC, standalone `//` comments immediately above a key move with the key. Files with duplicate keys or ambiguous comment placement are left unchanged by `--fix` for manual editing.
 
 ## Ignoring Files
 
@@ -77,16 +92,16 @@ public/generated/**/*.json
 
 When the project root contains `tsconfig.json` and the target files include TypeScript, `basslint` enables type-aware linting automatically via the bundled `oxlint-tsgolint` backend. For example, Oxlint can report an unhandled promise when `typescript/no-floating-promises` is enabled. A Markdown-only or JSON-only run skips Oxlint entirely.
 
-To opt out for a project, set `options.typeAware` to `false` in its Oxlint config. Use `--type-aware` or `--no-type-aware` to override that setting for a single run. Keep `tsc --noEmit` as a separate command for full TypeScript compiler diagnostics.
+To opt out for a project, set `options.typeAware` to `false` in the project's Oxlint config. Use `--type-aware` or `--no-type-aware` to override that setting for a single run. For full TypeScript compiler diagnostics, run `tsc --noEmit` separately.
 
 ## Configuration & Presets
 
-Without a project config, `basslint` uses its bundled presets:
+When no project config is present, `basslint` uses the bundled presets:
 
-- **Oxlint (`@bassist/lint/oxlint`)**: enables `typescript` and `oxc` plugins with `browser` env, sets `correctness` and `suspicious` to `error`, `pedantic` to `warn`, and `style` to `off`, with a few noisy rules relaxed (such as `typescript/no-explicit-any` and `max-lines`).
+- **Oxlint (`@bassist/lint/oxlint`)**: enables the `typescript` and `oxc` plugins in the `browser` environment, sets `correctness` and `suspicious` to `error`, `pedantic` to `warn`, and `style` to `off`, and relaxes a few noisy rules (such as `typescript/no-explicit-any` and `max-lines`).
 - **Oxfmt (`@bassist/lint/oxfmt`)**: `printWidth: 80`, `semi: false`, `singleQuote: true`, `trailingComma: "all"`.
 
-If the project root already has an Oxlint config (`.oxlintrc.json(c)` or `oxlint.config.{ts,mts,cts,js,mjs,cjs}`) or an Oxfmt config (`.oxfmtrc.json(c)` or `oxfmt.config.{ts,mts,cts,js,mjs,cjs}`), that tool uses the project config automatically.
+If the project root already has an Oxlint config (`.oxlintrc.json(c)` or `oxlint.config.{ts,mts,cts,js,mjs,cjs}`) or an Oxfmt config (`.oxfmtrc.json(c)` or `oxfmt.config.{ts,mts,cts,js,mjs,cjs}`), the corresponding tool picks up the project config automatically.
 
 To extend the bundled Oxlint preset with project-specific rules:
 
