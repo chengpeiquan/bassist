@@ -3,5 +3,5 @@ import { defineConfig } from 'oxfmt'
 
 export default defineConfig({
   ...preset,
-  ignorePatterns: ['**/*.md', '**/dist/**', '**/lib/**', '**/types/**'],
+  ignorePatterns: ['**/dist/**', '**/lib/**', '**/types/**'],
 })
