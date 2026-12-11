@@ -2,10 +2,10 @@ import _tsPlugin from '@typescript-eslint/eslint-plugin'
 import __tsParser from '@typescript-eslint/parser'
 import { GLOB_TS, GLOB_TSX } from '../globs'
 import { getConfigName, toParser, toPlugin } from '../shared/utils'
-import { type FlatESLintConfig } from '../types'
+import { type FlatESLintConfig, type FlatESLintPlugin } from '../types'
 
 const tsParser = toParser(__tsParser)
-const tsPlugin = toPlugin(_tsPlugin)
+const tsPlugin: FlatESLintPlugin = toPlugin(_tsPlugin)
 
 export { tsParser, tsPlugin }
 
