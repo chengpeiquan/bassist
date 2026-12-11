@@ -32,7 +32,18 @@ Requires Node.js `^20.19.0 || >=22.12.0`. Oxlint, Oxfmt, `oxlint-tsgolint`, and 
 npm install -D @bassist/lint
 ```
 
-Add lint scripts to `package.json`:
+To add editable Oxlint and Oxfmt configs to an existing repository, run this from its root:
+
+```sh
+npm create preset@latest -- apply . --from https://raw.githubusercontent.com/chengpeiquan/bassist/main/packages/lint/preset.json
+npx basslint
+```
+
+Install the [Oxc VS Code extension](https://marketplace.visualstudio.com/items?itemName=oxc.oxc-vscode). The template selects Oxfmt for whole-file formatting on save for JS, JSX, TS, TSX, JSON, JSONC, and Markdown and enables Oxlint save fixes. Other languages keep their formatter. Run `npx basslint --fix` for natural JSON key sorting and Markdown typography; these native checks run in the CLI.
+
+**Already have workspace settings?** At the `apply` prompt, choose **Merge objects** to switch the listed languages to Oxc while keeping unrelated keys and comments, or **Keep existing file** to leave your settings alone. To install only the editor settings, append `--include .vscode/settings.json`. Use `--dry-run` to preview without writing.
+
+The preset leaves `package.json` unchanged. Optionally add lint scripts under available names:
 
 ```json
 {
@@ -106,12 +117,13 @@ If the project root already has an Oxlint config (`.oxlintrc.json(c)` or `oxlint
 To extend the bundled Oxlint preset with project-specific rules:
 
 ```js
-// oxlint.config.mjs
+// oxlint.config.mts
 import preset from '@bassist/lint/oxlint' with { type: 'json' }
 
 export default {
-  extends: [preset],
+  ...preset,
   rules: {
+    ...preset.rules,
     'typescript/no-floating-promises': 'error',
   },
 }
@@ -120,7 +132,7 @@ export default {
 To extend the bundled Oxfmt preset:
 
 ```js
-// oxfmt.config.mjs
+// oxfmt.config.mts
 import preset from '@bassist/lint/oxfmt' with { type: 'json' }
 
 export default {

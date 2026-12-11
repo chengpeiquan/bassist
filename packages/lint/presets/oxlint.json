@@ -1,5 +1,10 @@
 {
-  "categories": { "correctness": "error", "pedantic": "warn", "style": "off", "suspicious": "error" },
+  "categories": {
+    "correctness": "error",
+    "pedantic": "warn",
+    "style": "off",
+    "suspicious": "error"
+  },
   "env": { "browser": true },
   "plugins": ["typescript", "oxc"],
   "rules": {

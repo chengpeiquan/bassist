@@ -14,6 +14,36 @@ import { fileURLToPath } from 'node:url'
 
 const cli = fileURLToPath(new URL('../bin/basslint.mjs', import.meta.url))
 
+void test('ships editor settings for every supported language in the apply preset', () => {
+  const readJson = (path) =>
+    JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'))
+  const preset = readJson('../preset.json')
+  const settingsPath = '.vscode/settings.json'
+  assert.ok(preset.include.includes(settingsPath))
+  const settings = readJson(
+    `../../../${preset.source.directory}/${settingsPath}`,
+  )
+  for (const language of [
+    'javascript',
+    'javascriptreact',
+    'typescript',
+    'typescriptreact',
+    'json',
+    'jsonc',
+    'markdown',
+  ]) {
+    assert.deepEqual(settings[`[${language}]`], {
+      'editor.defaultFormatter': 'oxc.oxc-vscode',
+      'editor.formatOnSave': true,
+      'editor.formatOnSaveMode': 'file',
+    })
+  }
+  assert.equal(
+    settings['editor.codeActionsOnSave']['source.fixAll.oxc'],
+    'always',
+  )
+})
+
 function fixture(context) {
   const cwd = mkdtempSync(join(tmpdir(), 'basslint-cli-'))
   context.after(() => {

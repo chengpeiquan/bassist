@@ -32,7 +32,18 @@
 npm install -D @bassist/lint
 ```
 
-在项目的 `package.json` 中添加检查命令：
+要在现有仓库中添加可自定义的 Oxlint 和 Oxfmt 配置，在仓库根目录运行：
+
+```sh
+npm create preset@latest -- apply . --from https://raw.githubusercontent.com/chengpeiquan/bassist/main/packages/lint/preset.json
+npx basslint
+```
+
+安装 [Oxc 的 VS Code 扩展](https://marketplace.visualstudio.com/items?itemName=oxc.oxc-vscode) 后，保存 JS、JSX、TS、TSX、JSON、JSONC 和 Markdown 文件时会使用 Oxfmt 格式化整个文件。预设也会启用 Oxlint 保存修复，其他语言保留原有格式化工具。JSON 键自然排序和 Markdown 中西文排版由 CLI 的原生检查器处理，运行 `npx basslint --fix` 即可应用。
+
+**已有工作区设置？** 在 `apply` 提示时选择「按键合并」，将上述语言切换到 Oxc，保留无关设置和注释；选择「保留现有文件」则不修改原设置。只需编辑器设置时，在命令末尾加上 `--include .vscode/settings.json`。使用 `--dry-run` 可预览变更，不写入文件。
+
+预设会保留项目的 `package.json`。如需通过 npm scripts 运行检查，可选用尚未占用的脚本名：
 
 ```json
 {
@@ -103,24 +114,25 @@ public/generated/**/*.json
 
 如果项目根目录已有 Oxlint 配置（`.oxlintrc.json(c)` 或 `oxlint.config.{ts,mts,cts,js,mjs,cjs}`）或 Oxfmt 配置（`.oxfmtrc.json(c)` 或 `oxfmt.config.{ts,mts,cts,js,mjs,cjs}`），对应工具会自动使用项目配置。
 
-如需在默认规则基础上补充项目规则，可在 `oxlint.config.mjs` 中导入内置预设：
+如需在默认规则基础上补充项目规则，可在 `oxlint.config.mts` 中导入内置预设：
 
 ```js
-// oxlint.config.mjs
+// oxlint.config.mts
 import preset from '@bassist/lint/oxlint' with { type: 'json' }
 
 export default {
-  extends: [preset],
+  ...preset,
   rules: {
+    ...preset.rules,
     'typescript/no-floating-promises': 'error',
   },
 }
 ```
 
-如需扩展格式化预设，可在 `oxfmt.config.mjs` 中展开预设对象并覆盖对应选项：
+如需扩展格式化预设，可在 `oxfmt.config.mts` 中展开预设对象并覆盖对应选项：
 
 ```js
-// oxfmt.config.mjs
+// oxfmt.config.mts
 import preset from '@bassist/lint/oxfmt' with { type: 'json' }
 
 export default {
