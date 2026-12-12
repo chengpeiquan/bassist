@@ -69,6 +69,27 @@ If the configuration options don't meet your needs, you can destructure and merg
 
 For more APIs and configuration options, please check the source code [tsdown.ts](https://github.com/chengpeiquan/bassist/blob/main/packages/build-config/src/tsdown.ts).
 
+### Checking `'use client'` directives
+
+If Rolldown warns about `'use client'` in a React library, wrap your tsdown configuration with `withClientDirectives`. It works with `createBaseConfig` or a plain tsdown configuration.
+
+```ts
+import { createBaseConfig, withClientDirectives } from '@bassist/build-config/tsdown'
+import { defineConfig } from 'tsdown'
+import pkg from './package.json' with { type: 'json' }
+
+const config = createBaseConfig({
+  pkg,
+  entry: { index: 'src/index.ts', rsc: 'src/rsc.ts' },
+})
+
+export default defineConfig(withClientDirectives(config))
+```
+
+Place `'use client'` at the top of `src/index.ts` and leave the server entry unmarked. With `unbundle: true`, mark each module that defines a client boundary.
+
+The helper checks each output format separately. It filters a `'use client'` warning only when the corresponding output module still contains the directive. It never inserts directives or changes the generated code. If a warning remains, check whether the module was bundled into another file.
+
 ### Legacy tsup support
 
 The original `@bassist/build-config/tsup` entry is still available during the migration window:

@@ -3,6 +3,7 @@ import {
   type OutExtensionObject,
   type UserConfig,
 } from 'tsdown'
+import { verifyClientDirectives } from './client-directives.ts'
 import {
   BundleFormat,
   bundleBannerFields,
@@ -49,6 +50,24 @@ export const getBundleExtension = ({
  * @category Tsdown
  */
 export type Config = UserConfig
+
+/**
+ * Filter only those Rolldown warnings whose output module retains 'use client'.
+ *
+ * @category Tsdown
+ */
+export const withClientDirectives = (config: Config): Config => ({
+  ...config,
+  async hooks(hooks) {
+    if (typeof config.hooks === 'function') await config.hooks(hooks)
+    else if (config.hooks) hooks.addHooks(config.hooks)
+
+    // Each format needs its own verification state, even in concurrent builds.
+    hooks.hook('build:before', ({ buildOptions }) => {
+      buildOptions.plugins = [buildOptions.plugins, verifyClientDirectives()]
+    })
+  },
+})
 
 /**
  * @category Tsdown

@@ -69,6 +69,27 @@ export default defineConfig(config)
 
 更多 API 和配置项请查看源码 [tsdown.ts](https://github.com/chengpeiquan/bassist/blob/main/packages/build-config/src/tsdown.ts) 。
 
+### 检查 `'use client'` 指令
+
+构建 React 组件库时，如果 Rolldown 提示 `'use client'` 指令可能丢失，可以用 `withClientDirectives` 包装 `createBaseConfig` 返回的配置，也可以直接传入自定义的 tsdown 配置。
+
+```ts
+import { createBaseConfig, withClientDirectives } from '@bassist/build-config/tsdown'
+import { defineConfig } from 'tsdown'
+import pkg from './package.json' with { type: 'json' }
+
+const config = createBaseConfig({
+  pkg,
+  entry: { index: 'src/index.ts', rsc: 'src/rsc.ts' },
+})
+
+export default defineConfig(withClientDirectives(config))
+```
+
+在 `src/index.ts` 顶部声明 `'use client'`，服务端入口无需添加。使用 `unbundle: true` 逐模块输出时，在各个客户端边界模块中声明指令。
+
+`withClientDirectives` 会分别检查每种格式的产物，只有对应的输出模块仍保留 `'use client'` 指令时，才会过滤该条警告。它不会插入指令或修改产物。如果仍有警告，请检查相关模块是否被合并到了其他文件中。
+
 ### 兼容旧版 tsup
 
 迁移期间，原来的 `@bassist/build-config/tsup` 入口仍然保留：
