@@ -24,14 +24,14 @@ export interface LoadResOptions {
  *
  * @category Network
  */
-export function loadRes({ type, id, resource }: LoadResOptions) {
+export const loadRes = ({ type, id, resource }: LoadResOptions) => {
   return new Promise((resolve, reject) => {
     if (!isBrowser || document.querySelector(`#${id}`)) {
       reject(new Error('Resource loading is only available in a browser'))
       return
     }
 
-    function bindStatus(el: ResourcesElement) {
+    const bindStatus = (el: ResourcesElement) => {
       el.addEventListener('load', resolve)
       el.addEventListener('error', reject)
       el.addEventListener('abort', reject)
@@ -110,7 +110,7 @@ export function loadRes({ type, id, resource }: LoadResOptions) {
  *   function name will be automatically generated.
  * @see https://en.wikipedia.org/wiki/JSONP
  */
-export function jsonp<T>(url: string, callback?: string) {
+export const jsonp = <T>(url: string, callback?: string) => {
   return new Promise<T>((resolve, reject) => {
     if (!isBrowser) {
       reject(new Error('JSONP is only available in a browser'))
@@ -153,7 +153,7 @@ export function jsonp<T>(url: string, callback?: string) {
  *
  * @category Network
  */
-export function concurrentLoadImages(images: readonly string[]) {
+export const concurrentLoadImages = (images: readonly string[]) => {
   const promises = []
 
   for (const path of images) {
@@ -175,7 +175,7 @@ export function concurrentLoadImages(images: readonly string[]) {
  *
  * @category Network
  */
-export async function serialLoadImages(images: readonly string[]) {
+export const serialLoadImages = async (images: readonly string[]) => {
   for (const path of images) {
     await concurrentLoadImages([path])
   }
@@ -210,10 +210,10 @@ export async function serialLoadImages(images: readonly string[]) {
  * @param mode - Concurrent mode is used by default. If there are too many
  *   pictures, you can choose serial mode.
  */
-export async function preloadImages(
+export const preloadImages = async (
   images: readonly string[],
   mode: 'concurrent' | 'serial' = 'concurrent',
-) {
+) => {
   switch (mode) {
     case 'concurrent': {
       await concurrentLoadImages(images)

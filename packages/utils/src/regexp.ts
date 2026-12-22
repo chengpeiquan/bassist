@@ -3,7 +3,7 @@
  *
  * @category Regexp
  */
-export function isMob(phoneNumber: number | string) {
+export const isMob = (phoneNumber: number | string) => {
   return /^1[3456789]\d{9}$/.test(String(phoneNumber))
 }
 
@@ -12,7 +12,7 @@ export function isMob(phoneNumber: number | string) {
  *
  * @category Regexp
  */
-export function isEmail(email: string) {
+export const isEmail = (email: string) => {
   return /^[A-Za-z\d]+([-_.][A-Za-z\d]+)*@([A-Za-z\d]+[-.])+[A-Za-z\d]{2,4}$/.test(
     email,
   )
@@ -23,7 +23,7 @@ export function isEmail(email: string) {
  *
  * @category Regexp
  */
-export function isUrl(url: string) {
+export const isUrl = (url: string) => {
   return /https?:\/\/[\w-]+(\.[\w-]+){1,2}(\/[\w-]{3,6}){0,2}(\?[\w_]{4,6}=[\w_]{4,6}(&[\w_]{4,6}=[\w_]{4,6}){0,2})?/.test(
     url,
   )
@@ -34,7 +34,7 @@ export function isUrl(url: string) {
  *
  * @category Regexp
  */
-export function isIdCard(idCardNumber: string) {
+export const isIdCard = (idCardNumber: string) => {
   // 18-digit ID number
   const digit18 =
     /^([1-6][1-9]|50)\d{4}(18|19|20)\d{2}((0[1-9])|10|11|12)(([0-2][1-9])|10|20|30|31)\d{3}[0-9Xx]$/
@@ -51,7 +51,7 @@ export function isIdCard(idCardNumber: string) {
  *
  * @category Regexp
  */
-export function isBankCard(bankCardNumber: string) {
+export const isBankCard = (bankCardNumber: string) => {
   return /^([1-9]{1})(\d{15}|\d{16}|\d{18})$/.test(bankCardNumber)
 }
 
@@ -60,7 +60,7 @@ export function isBankCard(bankCardNumber: string) {
  *
  * @category Regexp
  */
-export function isIPv4(ip: string) {
+export const isIPv4 = (ip: string) => {
   return /^((25[0-5]|2[0-4]\d|[01]?\d\d?)\.){3}(25[0-5]|2[0-4]\d|[01]?\d\d?)$/.test(
     ip,
   )
@@ -71,7 +71,7 @@ export function isIPv4(ip: string) {
  *
  * @category Regexp
  */
-export function isIPv6(ip: string) {
+export const isIPv6 = (ip: string) => {
   return /^([\da-fA-F]{1,4}:){6}((25[0-5]|2[0-4]\d|[01]?\d\d?)\.){3}(25[0-5]|2[0-4]\d|[01]?\d\d?)$|^::([\da-fA-F]{1,4}:){0,4}((25[0-5]|2[0-4]\d|[01]?\d\d?)\.){3}(25[0-5]|2[0-4]\d|[01]?\d\d?)$|^([\da-fA-F]{1,4}:):([\da-fA-F]{1,4}:){0,3}((25[0-5]|2[0-4]\d|[01]?\d\d?)\.){3}(25[0-5]|2[0-4]\d|[01]?\d\d?)$|^([\da-fA-F]{1,4}:){2}:([\da-fA-F]{1,4}:){0,2}((25[0-5]|2[0-4]\d|[01]?\d\d?)\.){3}(25[0-5]|2[0-4]\d|[01]?\d\d?)$|^([\da-fA-F]{1,4}:){3}:([\da-fA-F]{1,4}:){0,1}((25[0-5]|2[0-4]\d|[01]?\d\d?)\.){3}(25[0-5]|2[0-4]\d|[01]?\d\d?)$|^([\da-fA-F]{1,4}:){4}:((25[0-5]|2[0-4]\d|[01]?\d\d?)\.){3}(25[0-5]|2[0-4]\d|[01]?\d\d?)$|^([\da-fA-F]{1,4}:){7}[\da-fA-F]{1,4}$|^:((:[\da-fA-F]{1,4}){1,6}|:)$|^[\da-fA-F]{1,4}:((:[\da-fA-F]{1,4}){1,5}|:)$|^([\da-fA-F]{1,4}:){2}((:[\da-fA-F]{1,4}){1,4}|:)$|^([\da-fA-F]{1,4}:){3}((:[\da-fA-F]{1,4}){1,3}|:)$|^([\da-fA-F]{1,4}:){4}((:[\da-fA-F]{1,4}){1,2}|:)$|^([\da-fA-F]{1,4}:){5}:([\da-fA-F]{1,4})?$|^([\da-fA-F]{1,4}:){6}:$/.test(
     ip,
   )

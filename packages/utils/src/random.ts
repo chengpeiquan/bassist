@@ -8,11 +8,11 @@ import { desktopUserAgents, mobileUserAgents, userAgents } from './ua'
  * @param max - The maximum value in the range
  * @param roundingType - Round the result
  */
-export function randomNumber(
+export const randomNumber = (
   min = 0,
   max = 100,
   roundingType: 'round' | 'ceil' | 'floor' = 'round',
-) {
+) => {
   return Math[roundingType](Math.random() * (max - min) + min)
 }
 
@@ -22,7 +22,7 @@ export function randomNumber(
  * @category Random
  * @param length - The length of the string to be returned
  */
-export function randomString(length = 10) {
+export const randomString = (length = 10) => {
   // https://github.com/ai/nanoid/blob/main/url-alphabet/index.js
   const dict =
     'useandom-26T198340PX75pxJACKVERYMINDBUSHWOLF_GQZbfghjklqvwyzrict'
@@ -39,7 +39,7 @@ export function randomString(length = 10) {
  *
  * @category Random
  */
-export function randomBoolean() {
+export const randomBoolean = () => {
   const index = randomNumber(0, 1)
   return [true, false][index]
 }
@@ -49,7 +49,7 @@ export function randomBoolean() {
  *
  * @category Random
  */
-export function shuffle(arr: any[]): any[] {
+export const shuffle = (arr: any[]): any[] => {
   if (!Array.isArray(arr)) return arr
 
   for (let i = arr.length - 1; i > 0; i--) {
@@ -68,7 +68,7 @@ export function shuffle(arr: any[]): any[] {
  * @category Random
  * @param device - Get a random UA on the specified device type
  */
-export function randomUserAgent(device?: 'desktop' | 'mobile') {
+export const randomUserAgent = (device?: 'desktop' | 'mobile') => {
   const uaList =
     device === 'desktop'
       ? desktopUserAgents

@@ -26,7 +26,7 @@ export const mobileDevicesRegExp = /iPhone|phone|android|iPod|pad|iPad/i
  *
  * @category Device
  */
-export function isMobile() {
+export const isMobile = () => {
   if (!isBrowser) return false
   return mobileDevicesRegExp.test(getUserAgent())
 }
@@ -44,7 +44,7 @@ export const tabletDevicesRegExp =
  *
  * @category Device
  */
-export function isTablet() {
+export const isTablet = () => {
   if (!isBrowser) return false
   if (!isMobile()) return false
   return tabletDevicesRegExp.test(getUserAgent())
@@ -55,7 +55,7 @@ export function isTablet() {
  *
  * @category Device
  */
-export function isDesktop() {
+export const isDesktop = () => {
   if (!isBrowser) return false
   return !isMobile()
 }
@@ -72,7 +72,7 @@ export const appleDevicesRegExp = /(mac|iphone|ipod|ipad)/i
  *
  * @category Device
  */
-export function isAppleDevice() {
+export const isAppleDevice = () => {
   if (!isBrowser) return false
   return appleDevicesRegExp.test(getUserAgent())
 }
@@ -157,10 +157,10 @@ interface DeviceResizeWatcherOptions {
  * @param options - The options for the resize watcher `immediate`: Determines
  *   whether the callback should be immediately executed on page load
  */
-export function watchResize(
+export const watchResize = (
   callback: () => void,
   { immediate }: DeviceResizeWatcherOptions = { immediate: true },
-) {
+) => {
   if (!isBrowser) return
   if (immediate) {
     window.addEventListener('load', callback, false)

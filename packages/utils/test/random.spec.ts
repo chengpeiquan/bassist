@@ -6,7 +6,7 @@ console.log(randomUserAgent())
 console.log(randomUserAgent())
 
 describe('randomNumber', () => {
-  function inRange(value: number, min: number, max: number) {
+  const inRange = (value: number, min: number, max: number) => {
     return isInRange({ num: value, min, max })
   }
 

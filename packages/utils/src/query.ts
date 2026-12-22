@@ -23,7 +23,7 @@ type QueryInfoObject = Record<
  * @returns Query parameter object, will convert `key1=value1&key2=value2` into
  *   an object
  */
-export function parseQuery(url?: string) {
+export const parseQuery = (url?: string) => {
   let queryStringify = ''
 
   if (isBrowser) {
@@ -62,10 +62,12 @@ export function parseQuery(url?: string) {
  *   Jump path, the same as the routing name in the Web App `params`: Parameters
  *   other than path
  */
-export function extractQueryInfo(url?: string): {
+export const extractQueryInfo = (
+  url?: string,
+): {
   path: string
   params: QueryInfo
-} {
+} => {
   const query = parseQuery(url)
   const params: QueryInfo = {}
   Object.keys(query).forEach((k) => {
@@ -85,7 +87,7 @@ export function extractQueryInfo(url?: string): {
  * @param url - By default, it is extracted from the browser URL, and this
  *   parameter can be parsed from the specified URL
  */
-export function getQuery(key: string, url?: string) {
+export const getQuery = (key: string, url?: string) => {
   const query = parseQuery(url)
   return query[key] || ''
 }
@@ -97,7 +99,7 @@ export function getQuery(key: string, url?: string) {
  * @param queryInfoObject - The object of the Query parameter to use for
  *   serialization
  */
-export function stringifyQuery(queryInfoObject: QueryInfoObject) {
+export const stringifyQuery = (queryInfoObject: QueryInfoObject) => {
   if (!isObject(queryInfoObject)) return ''
   return Object.keys(queryInfoObject)
     .map((key) => `${key}=${encodeURIComponent(String(queryInfoObject[key]))}`)

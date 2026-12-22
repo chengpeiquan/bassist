@@ -21,7 +21,7 @@ export const darkMediaQuery = isBrowser
  *
  * @category Appearance
  */
-export function isDark() {
+export const isDark = () => {
   if (!isBrowser) return false
   return darkMediaQuery!.matches
 }
@@ -40,7 +40,7 @@ export const lightMediaQuery = isBrowser
  *
  * @category Appearance
  */
-export function isLight() {
+export const isLight = () => {
   if (!isBrowser) return false
   return lightMediaQuery!.matches
 }
@@ -50,7 +50,7 @@ export function isLight() {
  *
  * @category Appearance
  */
-export function getPrefersColorScheme(): PrefersColorScheme | undefined {
+export const getPrefersColorScheme = (): PrefersColorScheme | undefined => {
   if (isDark()) return 'dark'
   if (isLight()) return 'light'
   return undefined
@@ -70,7 +70,7 @@ export const portraitMediaQuery = isBrowser
  *
  * @category Appearance
  */
-export function isPortrait() {
+export const isPortrait = () => {
   if (!isBrowser) return false
   return portraitMediaQuery!.matches
 }
@@ -89,7 +89,7 @@ export const landscapeMediaQuery = isBrowser
  *
  * @category Appearance
  */
-export function isLandscape() {
+export const isLandscape = () => {
   if (!isBrowser) return false
   return landscapeMediaQuery!.matches
 }
