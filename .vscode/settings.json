@@ -68,6 +68,6 @@
     "tsconfig.json": "tsconfig.*.json, env.d.ts",
     "vite.config.*": "jsconfig*, vitest.config.*, cypress.config.*, playwright.config.*"
   },
-  "oxc.path.oxfmt": "packages/lint/node_modules/.bin/oxfmt",
-  "oxc.path.oxlint": "packages/lint/node_modules/.bin/oxlint"
+  "oxc.path.oxfmt": "node_modules/.bin/oxfmt",
+  "oxc.path.oxlint": "node_modules/.bin/oxlint"
 }

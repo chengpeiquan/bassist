@@ -3,7 +3,7 @@
   "include": [".vscode/settings.json", "oxfmt.config.mts", "oxlint.config.mts"],
   "source": {
     "directory": "packages/lint/template",
-    "repo": "https://github.com/chengpeiquan/bassist.git"
+    "repo": "https://github.com/chengpeiquan/basslint.git"
   },
   "version": 1
 }
