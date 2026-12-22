@@ -5,7 +5,7 @@ import process from 'node:process'
  *
  * @category Pkg
  */
-export function isValidPackageName(packageName: string) {
+export const isValidPackageName = (packageName: string) => {
   return /^(?:@[a-z0-9-*~][a-z0-9-*._~]*\/)?[a-z0-9-~][a-z0-9-._~]*$/.test(
     packageName,
   )
@@ -16,7 +16,7 @@ export function isValidPackageName(packageName: string) {
  *
  * @category Pkg
  */
-export function toValidPackageName(name: string) {
+export const toValidPackageName = (name: string) => {
   return name
     .trim()
     .toLowerCase()
@@ -30,7 +30,7 @@ export function toValidPackageName(name: string) {
  *
  * @category Pkg
  */
-export function getPackageManagerByUserAgent() {
+export const getPackageManagerByUserAgent = () => {
   const defaultInfo = {
     name: '',
     version: '0.0.0',

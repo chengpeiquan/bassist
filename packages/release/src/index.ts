@@ -6,7 +6,7 @@ import minimist from '@withtypes/minimist'
 import pkg from '../package.json'
 import { getName, getNotes, getRepo } from './utils'
 
-async function run() {
+const run = async () => {
   const argv = minimist(process.argv.slice(2), {
     string: ['_', 'branch', 'changelog'],
     alias: {

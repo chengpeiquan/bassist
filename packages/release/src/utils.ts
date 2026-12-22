@@ -15,7 +15,7 @@ interface RepoInfo {
   directory: string
 }
 
-export function getRepo(repository?: Repository): RepoInfo | undefined {
+export const getRepo = (repository?: Repository): RepoInfo | undefined => {
   if (!repository || !isObject(repository)) return undefined
   const { url, directory } = repository
   if (!url) return undefined
@@ -34,7 +34,7 @@ export function getRepo(repository?: Repository): RepoInfo | undefined {
   return undefined
 }
 
-function getTips(label = DETAILS_LABEL) {
+const getTips = (label = DETAILS_LABEL) => {
   return ['Please refer to', label, 'for details.'].join(' ')
 }
 
@@ -44,7 +44,7 @@ interface GetNotesOptions {
   changelog: string
 }
 
-export function getNotes({ repoInfo, branch, changelog }: GetNotesOptions) {
+export const getNotes = ({ repoInfo, branch, changelog }: GetNotesOptions) => {
   if (!repoInfo) return getTips()
 
   const url = [repoInfo.repo, 'blob', branch, repoInfo.directory, changelog]
@@ -55,7 +55,7 @@ export function getNotes({ repoInfo, branch, changelog }: GetNotesOptions) {
   return getTips(label)
 }
 
-export function getName(name: string) {
+export const getName = (name: string) => {
   if (name.startsWith('@')) {
     const [, scopedName] = name.split('/')
     return scopedName

@@ -4,7 +4,7 @@ import minimist from '@withtypes/minimist'
 /**
  * Get argv from Command Line
  */
-export function getArgv() {
+export const getArgv = () => {
   const argv = minimist(process.argv.slice(2), { string: ['_'] })
   const { _, otp, tag } = argv
   const [name] = _

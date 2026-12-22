@@ -20,7 +20,7 @@ if (!isProgress(nprogress)) {
 
 const progress = nprogress
 
-progress.setColor = function (color: string) {
+progress.setColor = (color: string) => {
   if (!isBrowser) return
 
   const style = `
