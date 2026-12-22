@@ -3,7 +3,7 @@ import { resolve } from 'node:path'
 import process from 'node:process'
 import { getArgv } from './utils.ts'
 
-async function run() {
+const run = async () => {
   const { name } = getArgv()
 
   const pkgPath = resolve(process.cwd(), `./packages/${name}`)
@@ -20,7 +20,7 @@ async function run() {
   const commands = [
     `cd ${pkgPath}`,
     changelogArgs.join(' '),
-    `pnpm exec oxfmt --config ../lint/presets/oxfmt.json --write CHANGELOG.md`,
+    `pnpm exec oxfmt --config ../../oxfmt.config.ts --write CHANGELOG.md`,
   ]
   const cmd = commands.join(' && ')
   execSync(cmd, { stdio: 'inherit' })

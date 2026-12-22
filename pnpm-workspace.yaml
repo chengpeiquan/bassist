@@ -7,6 +7,15 @@ allowBuilds:
   esbuild: true
   unrs-resolver: true
 minimumReleaseAgeExclude:
+  - '@bassist/lint@0.2.0'
+  - '@bassist/lint-darwin-arm64@0.2.0'
+  - '@bassist/lint-darwin-x64@0.2.0'
+  - '@bassist/lint-linux-arm64-gnu@0.2.0'
+  - '@bassist/lint-linux-arm64-musl@0.2.0'
+  - '@bassist/lint-linux-x64-gnu@0.2.0'
+  - '@bassist/lint-linux-x64-musl@0.2.0'
+  - '@bassist/lint-win32-arm64-msvc@0.2.0'
+  - '@bassist/lint-win32-x64-msvc@0.2.0'
   - '@oxfmt/*'
   - '@oxlint/*'
   - oxfmt@0.82.0

@@ -1,14 +1,17 @@
 import preset from '@bassist/lint/oxlint' with { type: 'json' }
+import structure from '@bassist/lint/structure' with { type: 'json' }
 import { defineConfig } from 'oxlint'
 
 export default defineConfig({
   ...preset,
+  jsPlugins: structure.jsPlugins,
   plugins: ['typescript', 'oxc', 'vitest'],
   env: { browser: false, node: true },
   options: { typeAware: true },
   ignorePatterns: ['**/dist/**', '**/.build/**', '**/*.md'],
   rules: {
     ...preset.rules,
+    ...structure.rules,
     'prefer-promise-reject-errors': 'off',
     'require-unicode-regexp': 'off',
     'typescript/no-deprecated': 'off',
@@ -25,6 +28,7 @@ export default defineConfig({
     'vitest/no-conditional-in-test': 'off',
   },
   overrides: [
+    ...structure.overrides,
     {
       files: ['**/*.{test,spec}.{js,jsx,ts,tsx}'],
       rules: {
