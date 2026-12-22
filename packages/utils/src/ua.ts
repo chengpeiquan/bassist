@@ -1,13 +1,10 @@
-import { isBrowser } from './device'
-
 /**
  * Current user agent
  *
  * @category Network
  */
-export function getUserAgent() {
-  return isBrowser ? navigator.userAgent.toLowerCase() : ''
-}
+export const getUserAgent = () =>
+  typeof window === 'undefined' ? '' : navigator.userAgent.toLowerCase()
 
 /**
  * User agents of desktop device by mock

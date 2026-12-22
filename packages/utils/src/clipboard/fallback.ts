@@ -1,6 +1,6 @@
 import { isBrowser } from '../device'
 
-export function fallbackWriteText(text: string) {
+export const fallbackWriteText = (text: string) => {
   if (!isBrowser) return false
 
   try {
@@ -23,7 +23,7 @@ export function fallbackWriteText(text: string) {
   }
 }
 
-export function fallbackReadText() {
+export const fallbackReadText = () => {
   if (!isBrowser) return ''
 
   try {

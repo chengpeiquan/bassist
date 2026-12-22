@@ -11,7 +11,7 @@ export type RuntimeEnv = 'dev' | 'development' | 'test' | 'prod' | 'production'
  * @category Runtime
  * @precondition The `cross-env` package is installed
  */
-export function getRuntimeEnv() {
+export const getRuntimeEnv = () => {
   try {
     // eslint-disable-next-line n/prefer-global/process
     const env = process.env.NODE_ENV
@@ -41,7 +41,9 @@ export const runtimeEnv = getRuntimeEnv()
  * @category Runtime
  * @precondition The `cross-env` package is installed
  */
-export function checkRuntimeEnv(runtimeEnv: unknown): runtimeEnv is RuntimeEnv {
+export const checkRuntimeEnv = (
+  runtimeEnv: unknown,
+): runtimeEnv is RuntimeEnv => {
   try {
     // eslint-disable-next-line n/prefer-global/process
     return process.env.NODE_ENV === runtimeEnv

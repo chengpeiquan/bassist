@@ -7,7 +7,10 @@ import { hasKey, isArray, isObject, isString } from './data'
  * @param text - Text to be processed
  * @param startsWithZero - Preserve the 0-starting format like `002`
  */
-export function extractNumber(text: string | number, startsWithZero = false) {
+export const extractNumber = (
+  text: string | number,
+  startsWithZero = false,
+) => {
   text = text ? String(text) : ''
   text = text.replace(/[^\d]/g, '')
 
@@ -24,7 +27,7 @@ export function extractNumber(text: string | number, startsWithZero = false) {
  * @category Format
  * @param amount - Amount to be processed
  */
-export function formatAmount(amount: string | number) {
+export const formatAmount = (amount: string | number) => {
   amount = String(amount)
   if (!amount) return '0.00'
 
@@ -54,7 +57,7 @@ export function formatAmount(amount: string | number) {
  * @param limit - The upper limit
  * @returns The processed word
  */
-export function ellipsis(word: string, limit: number): string {
+export const ellipsis = (word: string, limit: number): string => {
   return word.length > limit ? `${word.slice(0, limit)} ...` : word
 }
 
@@ -63,7 +66,7 @@ export function ellipsis(word: string, limit: number): string {
  *
  * @category Format
  */
-export function capitalize([first, ...rest]: string) {
+export const capitalize = ([first, ...rest]: string) => {
   if (!first) return ''
   return first.toUpperCase() + rest.join('')
 }
@@ -73,7 +76,7 @@ export function capitalize([first, ...rest]: string) {
  *
  * @category Format
  */
-export function kebabCase(word: string) {
+export const kebabCase = (word: string) => {
   if (!word) return ''
   return word
     .replace(/([A-Z])/g, ' $1')
@@ -89,7 +92,7 @@ export function kebabCase(word: string) {
  *
  * @category Format
  */
-export function camelCase([first, ...rest]: string) {
+export const camelCase = ([first, ...rest]: string) => {
   if (!first) return ''
   const word = first.toLowerCase() + rest.join('')
   return word.replace(/[-_](\w)/g, (_, c) => (c ? c.toUpperCase() : ''))
@@ -100,7 +103,7 @@ export function camelCase([first, ...rest]: string) {
  *
  * @category Format
  */
-export function pascalCase(word: string) {
+export const pascalCase = (word: string) => {
   if (!word) return ''
   return capitalize(camelCase(word))
 }
@@ -111,7 +114,7 @@ export function pascalCase(word: string) {
  * @category Format
  * @copyright lodash.escaperegexp
  */
-export function escapeRegExp(name: string) {
+export const escapeRegExp = (name: string) => {
   const reRegExpChar = /[\\^$.*+?()[\]{}|]/g
   const reHasRegExpChar = RegExp(reRegExpChar.source)
   return name && reHasRegExpChar.test(name)
@@ -124,7 +127,7 @@ export function escapeRegExp(name: string) {
  *
  * @category Format
  */
-export function sortKeys(target: any): any {
+export const sortKeys = (target: any): any => {
   if (!Array.isArray(target) && !isObject(target)) {
     return target
   }
@@ -161,7 +164,7 @@ interface UniqueOptions<T> {
  *
  * @category Format
  */
-export function unique<T>({ primaryKey, list }: UniqueOptions<T>): T[] {
+export const unique = <T>({ primaryKey, list }: UniqueOptions<T>): T[] => {
   // Use the value as the key and store it in the dictionary
   const dict: Map<any, T> = new Map()
   list.forEach((obj) => {
@@ -188,7 +191,10 @@ export function unique<T>({ primaryKey, list }: UniqueOptions<T>): T[] {
  * @returns A processed new object
  * @tips Only handle first-level fields
  */
-export function excludeFields(object: Record<string, any>, fields: string[]) {
+export const excludeFields = (
+  object: Record<string, any>,
+  fields: string[],
+) => {
   if (!isObject) return object
 
   const newObject: Record<string, any> = {}
@@ -216,7 +222,7 @@ export function excludeFields(object: Record<string, any>, fields: string[]) {
  * @param time - A timestamp or a date object
  * @param dateOnly - If `true` , only returns `yyyy-MM-dd`
  */
-export function formatTime(time: number | Date, dateOnly?: boolean) {
+export const formatTime = (time: number | Date, dateOnly?: boolean) => {
   const date = new Date(time)
 
   const year = date.getFullYear()
@@ -251,7 +257,7 @@ interface FormatDurationUnit {
  * @param units - Time units, different languages can be passed in when i18n is
  *   needed, the default is Simplified Chinese
  */
-export function formatDuration(
+export const formatDuration = (
   timestamp: number,
   units: FormatDurationUnit = {
     days: '天',
@@ -259,7 +265,7 @@ export function formatDuration(
     minutes: '分钟',
     seconds: '秒',
   },
-) {
+) => {
   // Convert timestamp to seconds
   const totalSeconds = Math.floor(timestamp / 1000)
 
@@ -293,7 +299,7 @@ export function formatDuration(
  * @category Format
  * @param content HTML Codes
  */
-export function removeHtmlTags(content: string) {
+export const removeHtmlTags = (content: string) => {
   if (!isString(content)) return ''
   return content.replace(/<[^<>]+>/g, '')
 }
@@ -304,7 +310,7 @@ export function removeHtmlTags(content: string) {
  * @category Format
  * @param content HTML Codes
  */
-export function html2text(content: string) {
+export const html2text = (content: string) => {
   if (!isString(content)) return ''
   return removeHtmlTags(content)
     .replace(/&nbsp;/g, ' ')
@@ -333,7 +339,7 @@ export function html2text(content: string) {
  *
  * @category Format
  */
-export function toArray<T>(value?: T | T[]): T[] {
+export const toArray = <T>(value?: T | T[]): T[] => {
   value = value ?? []
   return isArray(value) ? value : [value]
 }
@@ -343,7 +349,7 @@ export function toArray<T>(value?: T | T[]): T[] {
  *
  * @category Format
  */
-export function ensurePrefix(prefix: string, str: string) {
+export const ensurePrefix = (prefix: string, str: string) => {
   if (!str.startsWith(prefix)) return prefix + str
   return str
 }
@@ -353,7 +359,7 @@ export function ensurePrefix(prefix: string, str: string) {
  *
  * @category Format
  */
-export function ensureSuffix(suffix: string, str: string) {
+export const ensureSuffix = (suffix: string, str: string) => {
   if (!str.endsWith(suffix)) return str + suffix
   return str
 }

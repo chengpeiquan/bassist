@@ -36,7 +36,7 @@ export type DataType =
  *
  * @category Data
  */
-export function getDataType(target: any) {
+export const getDataType = (target: any) => {
   const type = Object.prototype.toString.call(target).slice(8, -1)
   return isDataType(type) ? type : 'Object'
 }
@@ -75,7 +75,7 @@ const isDataType = (value: string): value is DataType =>
  *
  * @category Data
  */
-export function isArray(value: unknown): value is any[] {
+export const isArray = (value: unknown): value is any[] => {
   return Array.isArray(value)
 }
 
@@ -84,7 +84,7 @@ export function isArray(value: unknown): value is any[] {
  *
  * @category Data
  */
-export function isArrayBuffer(value: unknown): value is ArrayBuffer {
+export const isArrayBuffer = (value: unknown): value is ArrayBuffer => {
   return getDataType(value) === 'ArrayBuffer'
 }
 
@@ -93,9 +93,9 @@ export function isArrayBuffer(value: unknown): value is ArrayBuffer {
  *
  * @category Data
  */
-export function isAsyncFunction(
+export const isAsyncFunction = (
   value: unknown,
-): value is (...args: any) => Promise<any> {
+): value is (...args: any) => Promise<any> => {
   if (!isFunction(value)) return false
   return getDataType(value) === 'AsyncFunction'
 }
@@ -105,7 +105,7 @@ export function isAsyncFunction(
  *
  * @category Data
  */
-export function isBigInt(value: unknown): value is bigint {
+export const isBigInt = (value: unknown): value is bigint => {
   return getDataType(value) === 'BigInt'
 }
 
@@ -114,7 +114,7 @@ export function isBigInt(value: unknown): value is bigint {
  *
  * @category Data
  */
-export function isBlob(value: unknown): value is Blob {
+export const isBlob = (value: unknown): value is Blob => {
   return getDataType(value) === 'Blob'
 }
 
@@ -123,7 +123,7 @@ export function isBlob(value: unknown): value is Blob {
  *
  * @category Data
  */
-export function isBoolean(value: unknown): value is boolean {
+export const isBoolean = (value: unknown): value is boolean => {
   return getDataType(value) === 'Boolean'
 }
 
@@ -132,7 +132,7 @@ export function isBoolean(value: unknown): value is boolean {
  *
  * @category Data
  */
-export function isDate(value: unknown): value is Date {
+export const isDate = (value: unknown): value is Date => {
   return getDataType(value) === 'Date'
 }
 
@@ -141,7 +141,7 @@ export function isDate(value: unknown): value is Date {
  *
  * @category Data
  */
-export function isError(value: unknown): value is Error {
+export const isError = (value: unknown): value is Error => {
   return getDataType(value) === 'Error'
 }
 
@@ -150,7 +150,7 @@ export function isError(value: unknown): value is Error {
  *
  * @category Data
  */
-export function isEven(value: unknown): value is number {
+export const isEven = (value: unknown): value is number => {
   if (!isInteger(value)) return false
   return value % 2 === 0
 }
@@ -160,7 +160,7 @@ export function isEven(value: unknown): value is number {
  *
  * @category Data
  */
-export function isFile(value: unknown): value is File {
+export const isFile = (value: unknown): value is File => {
   return getDataType(value) === 'File'
 }
 
@@ -169,7 +169,7 @@ export function isFile(value: unknown): value is File {
  *
  * @category Data
  */
-export function isFinite(value: unknown): value is number {
+export const isFinite = (value: unknown): value is number => {
   return Number.isFinite(value)
 }
 
@@ -178,7 +178,7 @@ export function isFinite(value: unknown): value is number {
  *
  * @category Data
  */
-export function isFunction(value: unknown): value is (...args: any) => any {
+export const isFunction = (value: unknown): value is (...args: any) => any => {
   return typeof value === 'function'
 }
 
@@ -187,7 +187,7 @@ export function isFunction(value: unknown): value is (...args: any) => any {
  *
  * @category Data
  */
-export function isInteger(value: unknown): value is number {
+export const isInteger = (value: unknown): value is number => {
   return Number.isInteger(value)
 }
 
@@ -196,7 +196,7 @@ export function isInteger(value: unknown): value is number {
  *
  * @category Data
  */
-export function isMap(value: unknown): value is Map<any, any> {
+export const isMap = (value: unknown): value is Map<any, any> => {
   return getDataType(value) === 'Map'
 }
 
@@ -205,7 +205,7 @@ export function isMap(value: unknown): value is Map<any, any> {
  *
  * @category Data
  */
-export function isMath(value: unknown): value is Math {
+export const isMath = (value: unknown): value is Math => {
   return getDataType(value) === 'Math'
 }
 
@@ -214,7 +214,7 @@ export function isMath(value: unknown): value is Math {
  *
  * @category Data
  */
-export function isNaN(value: unknown): value is number {
+export const isNaN = (value: unknown): value is number => {
   return Number.isNaN(value)
 }
 
@@ -223,7 +223,7 @@ export function isNaN(value: unknown): value is number {
  *
  * @category Data
  */
-export function isNull(value: unknown): value is null {
+export const isNull = (value: unknown): value is null => {
   return getDataType(value) === 'Null'
 }
 
@@ -232,7 +232,7 @@ export function isNull(value: unknown): value is null {
  *
  * @category Data
  */
-export function isNumber(value: unknown): value is number {
+export const isNumber = (value: unknown): value is number => {
   return getDataType(value) === 'Number'
 }
 
@@ -241,7 +241,7 @@ export function isNumber(value: unknown): value is number {
  *
  * @category Data
  */
-export function isOdd(value: unknown): value is number {
+export const isOdd = (value: unknown): value is number => {
   if (!isInteger(value)) return false
   return value % 2 !== 0
 }
@@ -251,7 +251,7 @@ export function isOdd(value: unknown): value is number {
  *
  * @category Data
  */
-export function isObject(value: unknown): value is Record<any, any> {
+export const isObject = (value: unknown): value is Record<any, any> => {
   return getDataType(value) === 'Object'
 }
 
@@ -260,7 +260,7 @@ export function isObject(value: unknown): value is Record<any, any> {
  *
  * @category Data
  */
-export function isPromise(value: unknown): value is Promise<any> {
+export const isPromise = (value: unknown): value is Promise<any> => {
   return getDataType(value) === 'Promise'
 }
 
@@ -270,7 +270,7 @@ export function isPromise(value: unknown): value is Promise<any> {
  *
  * @category Data
  */
-export function isSafeInteger(value: unknown): value is number {
+export const isSafeInteger = (value: unknown): value is number => {
   return Number.isSafeInteger(value)
 }
 
@@ -279,7 +279,7 @@ export function isSafeInteger(value: unknown): value is number {
  *
  * @category Data
  */
-export function isSet(value: unknown): value is Set<any> {
+export const isSet = (value: unknown): value is Set<any> => {
   return getDataType(value) === 'Set'
 }
 
@@ -288,7 +288,7 @@ export function isSet(value: unknown): value is Set<any> {
  *
  * @category Data
  */
-export function isString(value: unknown): value is string {
+export const isString = (value: unknown): value is string => {
   return getDataType(value) === 'String'
 }
 
@@ -297,7 +297,7 @@ export function isString(value: unknown): value is string {
  *
  * @category Data
  */
-export function isSymbol(value: unknown): value is symbol {
+export const isSymbol = (value: unknown): value is symbol => {
   return getDataType(value) === 'Symbol'
 }
 
@@ -306,7 +306,7 @@ export function isSymbol(value: unknown): value is symbol {
  *
  * @category Data
  */
-export function isUndefined(value: unknown): value is undefined {
+export const isUndefined = (value: unknown): value is undefined => {
   return getDataType(value) === 'Undefined'
 }
 
@@ -315,7 +315,7 @@ export function isUndefined(value: unknown): value is undefined {
  *
  * @category Data
  */
-export function isWeakMap(value: unknown): value is WeakMap<any, any> {
+export const isWeakMap = (value: unknown): value is WeakMap<any, any> => {
   return getDataType(value) === 'WeakMap'
 }
 
@@ -324,7 +324,7 @@ export function isWeakMap(value: unknown): value is WeakMap<any, any> {
  *
  * @category Data
  */
-export function isWeakSet(value: unknown): value is WeakSet<any> {
+export const isWeakSet = (value: unknown): value is WeakSet<any> => {
   return getDataType(value) === 'WeakSet'
 }
 
@@ -333,7 +333,7 @@ export function isWeakSet(value: unknown): value is WeakSet<any> {
  *
  * @category Data
  */
-export function isRegExp(value: unknown): value is RegExp {
+export const isRegExp = (value: unknown): value is RegExp => {
   return getDataType(value) === 'RegExp'
 }
 
@@ -342,7 +342,7 @@ export function isRegExp(value: unknown): value is RegExp {
  *
  * @category Data
  */
-export function hasKey<T, K extends keyof T>(obj: T, key: K): key is K {
+export const hasKey = <T, K extends keyof T>(obj: T, key: K): key is K => {
   if (!isObject(obj)) return false
   return Object.prototype.hasOwnProperty.call(obj, key)
 }
@@ -354,7 +354,7 @@ export const hasOwnProperty = hasKey
  *
  * @category Data
  */
-export function getBytes(value: string) {
+export const getBytes = (value: string) => {
   const encoder = new TextEncoder()
   const bytes = encoder.encode(value)
   return bytes
@@ -376,13 +376,13 @@ export interface InRangeOptions {
  *
  * @category Data
  */
-export function inRange({
+export const inRange = ({
   num,
   min,
   max,
   includeMin = true,
   includeMax = true,
-}: InRangeOptions) {
+}: InRangeOptions) => {
   if (!isNumber(num) || !isNumber(min) || !isNumber(max)) return false
 
   const isMin = includeMin

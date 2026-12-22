@@ -11,7 +11,7 @@ import { sleep, debounce, throttle } from '..'
 
 const mockFn = vi.fn<(...args: unknown[]) => void>()
 
-function advanceTimersByTime(ms: number) {
+const advanceTimersByTime = (ms: number) => {
   return new Promise((resolve) => {
     setTimeout(resolve, ms)
     vi.advanceTimersByTime(ms)
@@ -24,7 +24,7 @@ describe('performance', () => {
   })
 
   it('sleep', async () => {
-    async function diff(ms: number) {
+    const diff = async (ms: number) => {
       const start = Date.now()
       await sleep(ms)
       const end = Date.now()

@@ -3,7 +3,7 @@
  *
  * @category Performance
  */
-export function sleep(ms: number): Promise<void> {
+export const sleep = (ms: number): Promise<void> => {
   return new Promise((resolve) => {
     setTimeout(() => {
       resolve()
@@ -18,10 +18,10 @@ export function sleep(ms: number): Promise<void> {
  * @category Performance
  */
 
-export function debounce<T extends (...args: any[]) => void>(
+export const debounce = <T extends (...args: any[]) => void>(
   func: T,
   wait = 200,
-): (...args: Parameters<T>) => void {
+): ((...args: Parameters<T>) => void) => {
   let timeout: ReturnType<typeof setTimeout> | number
 
   return function (this: ThisParameterType<T>, ...args: Parameters<T>) {
@@ -38,10 +38,10 @@ export function debounce<T extends (...args: any[]) => void>(
  * @category Performance
  */
 
-export function throttle<T extends (...args: any[]) => void>(
+export const throttle = <T extends (...args: any[]) => void>(
   func: T,
   wait: number,
-) {
+) => {
   let timeout: ReturnType<typeof setTimeout> | number | undefined
   let previous = 0
 
