@@ -1,7 +1,7 @@
 import { execSync } from 'node:child_process'
 import { getArgv } from './utils.ts'
 
-async function run() {
+const run = async () => {
   const { name } = getArgv()
   const command = [
     `pnpm run build:lib ${name}`,

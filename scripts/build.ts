@@ -1,7 +1,7 @@
 import { execSync } from 'child_process'
 import { getArgv } from './utils.ts'
 
-async function run() {
+const run = async () => {
   const { name } = getArgv()
 
   execSync(`pnpm exec turbo run build --filter @bassist/${name}`, {

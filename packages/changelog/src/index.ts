@@ -3,7 +3,7 @@ import process from 'node:process'
 import minimist from '@withtypes/minimist'
 import pkg from '../package.json'
 
-async function run() {
+const run = async () => {
   const argv = minimist(process.argv.slice(2), {
     string: ['_', 'preset', 'infile', 'lerna-package'],
     alias: {
